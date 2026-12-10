@@ -8,12 +8,13 @@ import school1440 from "../assets/backgrounds/school-1440.webp";
 
 function HeroBg() {
   const { pathname } = useLocation();
+  const isHome = pathname === "/";
   const hasPageOverlay =
     pathname.startsWith("/categories/") || pathname === "/preview";
 
   return (
     <>
-      <picture>
+      <picture className={isHome ? "home-campus-background" : undefined}>
         <source
           type="image/avif"
           srcSet={`${school480Avif} 480w, ${school960Avif} 960w, ${school1440Avif} 1440w`}
@@ -31,7 +32,7 @@ function HeroBg() {
           className="fixed inset-0 w-full h-full object-cover object-center z-[-2]"
         />
       </picture>
-      {!hasPageOverlay && (
+      {!isHome && !hasPageOverlay && (
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 z-[-1] bg-[rgba(2,8,18,0.95)]"
