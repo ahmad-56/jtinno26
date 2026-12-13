@@ -1,34 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faEnvelope,
-  faLocation,
-  faLocationArrow,
-  faLocationDot,
-  faLocationPin,
-  faLocationPinLock,
-  faPhone,
-} from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope, faPhone } from "@fortawesome/free-solid-svg-icons";
 import { faFacebook, faInstagram } from "@fortawesome/free-brands-svg-icons";
 
 const contacts = [
   {
-    name: "Shayan Akbar",
-    initials: "SA",
+    name: "Mian Shaayan Akbar",
     role: "Event Head",
     phoneLabel: "+92 309 9333096",
     phoneHref: "+923099333096",
     email: "shaayanakbar@gmail.com",
-    accent: "#0c6177",
   },
   {
     name: "M Anas Salman",
-    initials: "AS",
     role: "Event Head",
     phoneLabel: "+92 317 0222290",
     phoneHref: "+923170222290",
     email: "muhammad.anas.salman@gmail.com",
-    accent: "#0d766f",
   },
 ];
 
@@ -50,7 +38,7 @@ function Contact() {
     <section
       id="contact"
       ref={ref}
-      className={`relative w-full overflow-hidden px-4 py-12 text-center transition-all duration-1000 ease-out xs:px-8 md:px-15 md:py-16 ${
+      className={`relative z-[49] w-full overflow-hidden px-4 py-12 text-center transition-all duration-1000 ease-out xs:px-8 md:px-15 md:py-16 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
       }`}
       aria-labelledby="contact-heading"
@@ -72,102 +60,28 @@ function Contact() {
           {contacts.map((contact) => (
             <article
               key={contact.email}
-              className="group relative overflow-hidden rounded-xl border-2 bg-black p-6 transition duration-300 hover:-translate-y-1 sm:p-8"
-              style={{
-                borderColor: `${contact.accent}99`,
-                boxShadow: `
-                  0 0 16px ${contact.accent}30,
-                  0 16px 45px ${contact.accent}18
-                `,
-              }}
+              className="contact-card min-w-0 px-5 py-6 text-left sm:px-8 sm:py-7"
             >
-              <div
-                className="pointer-events-none absolute right-4 top-4 z-20 flex h-5 w-5 items-center justify-center"
-                aria-hidden="true"
-              >
-                <span
-                  className="absolute h-4 w-4 animate-ping rounded-full opacity-70"
-                  style={{
-                    backgroundColor: contact.accent,
-                  }}
-                />
+              <header className="border-b border-[var(--site-border)] pb-4">
+                <p className="mb-2 flex items-center gap-3 text-sm uppercase tracking-[0.18em] text-teal-300">
+                  <span aria-hidden="true" className="h-px w-7 bg-current" />
+                  {contact.role}
+                </p>
+                <h2 className="text-xl text-slate-100 sm:text-2xl md:text-xl lg:text-2xl">
+                  {contact.name}
+                </h2>
+              </header>
 
-                <span
-                  className="relative h-3 w-3 rounded-full"
-                  style={{
-                    backgroundColor: contact.accent,
-                    boxShadow: `0 0 10px ${contact.accent}`,
-                  }}
-                />
-              </div>
-              <div
-                className="pointer-events-none absolute left-1/2 top-0 h-40 w-72 -translate-x-1/2 -translate-y-1/3 rounded-full opacity-25 blur-3xl transition-opacity duration-300 group-hover:opacity-40"
-                style={{
-                  backgroundColor: contact.accent,
-                }}
-                aria-hidden="true"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 rounded-[10px]"
-                style={{
-                  boxShadow: `inset 0 0 14px ${contact.accent}18`,
-                }}
-                aria-hidden="true"
-              />
-
-              <div className="relative z-10 min-w-0">
-                <div className="mb-6 text-center">
-                  <h2
-                    className="mb-2 font-monaspace text-2xl font-semibold"
-                    style={{
-                      color: contact.accent,
-                      textShadow: `0 0 18px ${contact.accent}55`,
-                      fontFamily: '"Vermin", sans-serif',
-                    }}
-                  >
-                    {contact.name}
-                  </h2>
-
-                  <p
-                    className="text-sm font-semibold uppercase tracking-[0.18em] text-white"
-                    style={{
-                      textShadow: `0 0 12px ${contact.accent}55`,
-                    }}
-                  >
-                    {contact.role}
-                  </p>
-                </div>
-
-                <div className="mx-auto max-w-sm space-y-1">
-                  <a
-                    href={`tel:${contact.phoneHref}`}
-                    className="flex items-center gap-3 rounded-md px-1 py-2 text-sm text-slate-300 transition hover:text-[var(--site-heading)]"
-                  >
-                    <FontAwesomeIcon
-                      icon={faPhone}
-                      className="w-4 shrink-0"
-                      style={{ color: contact.accent }}
-                    />
-
-                    <span>{contact.phoneLabel}</span>
-                  </a>
-
-                  <a
-                    href={`mailto:${contact.email}`}
-                    className="flex items-center gap-3 rounded-md px-1 py-2 text-sm text-slate-300 transition hover:text-[var(--site-heading)]"
-                  >
-                    <FontAwesomeIcon
-                      icon={faEnvelope}
-                      className="w-4 shrink-0"
-                      style={{ color: contact.accent }}
-                    />
-
-                    <span className="min-w-0 break-all">
-                      {contact.email}
-                    </span>
-                  </a>
-                </div>
-              </div>
+              <address className="mt-3 text-sm text-slate-200 not-italic min-[360px]:text-base md:text-sm lg:text-base">
+                <a href={`tel:${contact.phoneHref}`}>
+                  <FontAwesomeIcon icon={faPhone} className="w-4 shrink-0 text-teal-300" />
+                  {contact.phoneLabel}
+                </a>
+                <a href={`mailto:${contact.email}`}>
+                  <FontAwesomeIcon icon={faEnvelope} className="w-4 shrink-0 text-teal-300" />
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{contact.email}</span>
+                </a>
+              </address>
             </article>
           ))}
         </div>

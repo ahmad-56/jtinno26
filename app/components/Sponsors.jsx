@@ -1,26 +1,7 @@
-import "../app.css";
-
-// Add sponsor logos here
-const sponsors = [
-  {
-    name: "JT Innoventions Sponsor",
-    logo: "/sponsors/tetrapak.png",
-  },
-];
-
-const minimumTrackItems = 6;
-
-const baseTrack = Array.from(
-  { length: Math.max(minimumTrackItems, sponsors.length) },
-  (_, index) => sponsors[index % sponsors.length]
-);
-
-const marqueeTrack = [...baseTrack, ...baseTrack];
-
 function Sponsors() {
   return (
     <section
-      className="relative flex min-h-[35vh] w-full flex-col items-center justify-center overflow-hidden border-y-[0.3rem] border-[var(--site-border)] bg-[var(--site-background)] py-10 sm:py-12"
+      className="relative flex min-h-[35vh] w-full scroll-mt-10 flex-col items-center justify-center overflow-hidden border-y-[0.3rem] border-[var(--site-border)] bg-[var(--site-background)] py-10 sm:py-12"
       id="sponsors"
       aria-labelledby="sponsors-heading"
     >
@@ -28,39 +9,22 @@ function Sponsors() {
 
       <div className="relative z-10 mb-8 px-5 text-center">
         <h1
-          className="text-4xl font-normal uppercase tracking-wider text-[var(--site-heading)] sm:text-5xl"
+          className="text-[clamp(1.5rem,7.7vw,2.25rem)] font-normal uppercase tracking-wider text-[var(--site-heading)] sm:text-5xl"
           id="sponsors-heading"
           style={{
             fontFamily: '"Vermin", sans-serif',
           }}
         >
-          Sponsors
+          Sponsored by
         </h1>
       </div>
 
-      <div className="sponsor-marquee relative z-10 w-full overflow-hidden">
-        <div
-          className="sponsor-marquee-track flex w-max items-center"
-          role="list"
-          aria-label="Event sponsors"
-        >
-          {marqueeTrack.map((sponsor, index) => (
-            <div
-              key={`${sponsor.name}-${index}`}
-              className="mx-8 flex h-24 w-52 shrink-0 items-center justify-center sm:mx-12 sm:h-28 sm:w-64"
-              role="listitem"
-              aria-hidden={index >= baseTrack.length}
-            >
-              <img
-                src={sponsor.logo}
-                alt={index < baseTrack.length ? sponsor.name : ""}
-                className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-110"
-                loading="lazy"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+      <img
+        src="/sponsors/tetrapak.png"
+        alt="Tetra Pak"
+        className="relative z-10 h-24 w-52 max-w-full object-contain sm:h-28 sm:w-64"
+        loading="lazy"
+      />
     </section>
   );
 }

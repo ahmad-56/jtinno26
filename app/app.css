@@ -427,52 +427,38 @@ body::after {
   z-index: -1;
 }
 
-@keyframes sponsor-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+.contact-card {
+  position: relative;
+  isolation: isolate;
+  background: #26606b;
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
 }
 
-.sponsor-marquee {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--site-background-secondary);
+  clip-path: inherit;
 }
 
-.sponsor-marquee-track {
-  animation: sponsor-marquee 26s linear infinite;
-  will-change: transform;
+.contact-card h2 {
+  font-family: "Vermin", sans-serif;
 }
 
-.sponsor-marquee:hover .sponsor-marquee-track,
-.sponsor-marquee:focus-within .sponsor-marquee-track {
-  animation-play-state: paused;
+.contact-card a {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 2.75rem;
 }
 
-@media (max-width: 640px) {
-  .sponsor-marquee-track {
-    animation-duration: 20s;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sponsor-marquee-track {
-    animation-play-state: paused;
-  }
+.contact-card a:focus-visible {
+  outline: 2px solid var(--site-heading);
+  outline-offset: 2px;
 }
 
 @media (max-width: 768px) {
