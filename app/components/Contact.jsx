@@ -38,13 +38,11 @@ function Contact() {
     <section
       id="contact"
       ref={ref}
-      className={`relative z-[49] w-full overflow-hidden px-4 py-12 text-center transition-all duration-1000 ease-out xs:px-8 md:px-15 md:py-16 ${
+      className={`relative z-[49] w-full scroll-mt-12 overflow-hidden px-4 py-12 text-center transition-all duration-1000 ease-out xs:px-8 md:px-15 md:py-16 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
       }`}
       aria-labelledby="contact-heading"
     >
-      <div className="pointer-events-none absolute left-1/2 top-1/4 h-80 w-80 -translate-x-1/2 rounded-full bg-[var(--site-secondary)]/10 blur-[110px]" />
-
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="mb-10 text-center">
           <h1
@@ -60,25 +58,22 @@ function Contact() {
           {contacts.map((contact) => (
             <article
               key={contact.email}
-              className="contact-card min-w-0 px-5 py-6 text-left sm:px-8 sm:py-7"
+              className="contact-card min-w-0 rounded-xl border border-[var(--site-border-hover)] bg-[var(--site-background-secondary)] px-5 py-7 text-center sm:px-8 sm:py-8"
             >
-              <header className="border-b border-[var(--site-border)] pb-4">
-                <p className="mb-2 flex items-center gap-3 text-sm uppercase tracking-[0.18em] text-teal-300">
-                  <span aria-hidden="true" className="h-px w-7 bg-current" />
-                  {contact.role}
-                </p>
-                <h2 className="text-xl text-slate-100 sm:text-2xl md:text-xl lg:text-2xl">
-                  {contact.name}
-                </h2>
-              </header>
+              <h2 className="text-xl text-[var(--site-heading)] sm:text-2xl md:text-xl lg:text-2xl">
+                {contact.name}
+              </h2>
+              <p className="mt-2 text-sm uppercase tracking-[0.18em] text-[var(--site-text)]">
+                {contact.role}
+              </p>
 
-              <address className="mt-3 text-sm text-slate-200 not-italic min-[360px]:text-base md:text-sm lg:text-base">
+              <address className="mt-4 text-sm text-slate-200 not-italic min-[360px]:text-base md:text-sm lg:text-base">
                 <a href={`tel:${contact.phoneHref}`}>
-                  <FontAwesomeIcon icon={faPhone} className="w-4 shrink-0 text-teal-300" />
+                  <FontAwesomeIcon icon={faPhone} className="w-4 shrink-0 text-teal-400" />
                   {contact.phoneLabel}
                 </a>
                 <a href={`mailto:${contact.email}`}>
-                  <FontAwesomeIcon icon={faEnvelope} className="w-4 shrink-0 text-teal-300" />
+                  <FontAwesomeIcon icon={faEnvelope} className="w-4 shrink-0 text-teal-400" />
                   <span className="min-w-0 [overflow-wrap:anywhere]">{contact.email}</span>
                 </a>
               </address>

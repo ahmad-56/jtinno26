@@ -1,6 +1,10 @@
+import { useLocation } from "react-router";
+
 function HeroBg() {
+  const { pathname } = useLocation();
+
   return (
-    <picture>
+    <picture className={pathname === "/" ? "campus-bg campus-bg-home" : "campus-bg"}>
       <source
         srcSet="/heroImg/hero@500w.jpg 1x, /heroImg/hero@914w.jpg 2x"
         media="(max-width: 500px)"
@@ -24,8 +28,8 @@ function HeroBg() {
       <source srcSet="/heroImg/hero.jpg" media="(min-width: 2001px)" />
       <img
         src="/heroImg/hero.jpg"
-        alt="Hero background"
-        className="fixed inset-0 w-full h-full object-cover object-center z-[-2]"
+        alt=""
+        className="h-full w-full object-cover"
       />
     </picture>
   );

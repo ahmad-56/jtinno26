@@ -400,47 +400,41 @@ nav li:not(:last-child) {
   mix-blend-mode: screen;
 }
 
-/* Background overlay for debugging , uncommenting since bg doesn't display in production*/
-/* Commenting to check if it's working in production
-/* body::before {
-  content: "";
+.campus-bg {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url("assets/heroImg/hero.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  inset: 0;
   z-index: -2;
-} */
-
-body::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(2, 8, 18, 0.95);
-  z-index: -1;
+  pointer-events: none;
+  background: #08151d;
 }
 
-.contact-card {
-  position: relative;
-  isolation: isolate;
-  background: #26606b;
-  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
-}
-
-.contact-card::before {
+.campus-bg::after {
   content: "";
   position: absolute;
-  inset: 1px;
-  z-index: -1;
-  background: var(--site-background-secondary);
-  clip-path: inherit;
+  inset: 0;
+  background: rgba(2, 8, 18, 0.95);
+}
+
+.campus-bg-home img {
+  object-position: center 48%;
+  filter: grayscale(1);
+  mix-blend-mode: luminosity;
+  opacity: 0.5;
+}
+
+.campus-bg-home::after {
+  /* Fine diagonal weave over the campus photo, with more shade behind the logo. */
+  background:
+    repeating-linear-gradient(135deg, #b5dfed0b 0 1px, transparent 1px 4px),
+    conic-gradient(#d0eff608 25%, #00071126 0 50%, #d0eff608 0 75%, #00071126 0) 0 0 / 6px 6px,
+    linear-gradient(180deg, #07141b55, #07141b33 38%, #08151dc9 88%),
+    linear-gradient(90deg, #08141b33, #08192299 40%, #08192299 60%, #08141b33);
+}
+
+@media (max-width: 700px) {
+  .campus-bg-home img {
+    opacity: 0.36;
+  }
 }
 
 .contact-card h2 {
@@ -449,6 +443,7 @@ body::after {
 
 .contact-card a {
   display: flex;
+  margin-inline: auto;
   align-items: center;
   gap: 0.85rem;
   width: fit-content;
