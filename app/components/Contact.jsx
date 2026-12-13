@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faPhone } from "@fortawesome/free-solid-svg-icons";
 import { faFacebook, faInstagram } from "@fortawesome/free-brands-svg-icons";
+import useInView from "./useInView";
 
 const contacts = [
   {
@@ -20,19 +20,25 @@ const contacts = [
   },
 ];
 
-function Contact() {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+function SocialLink({ label, href, icon, gradient, hover, external }) {
+  return (
+    <a
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className="relative group"
+      aria-label={label}
+    >
+      <div className={`absolute -inset-3 rounded-xl bg-gradient-to-r ${gradient} blur-lg opacity-60 group-hover:opacity-100 transition duration-500 animate-pulse`} />
+      <div className={`relative text-4xl sm:text-5xl text-slate-300 ${hover} transition duration-300 transform group-hover:scale-110`}>
+        <FontAwesomeIcon icon={icon} />
+      </div>
+    </a>
+  );
+}
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
-      { threshold: [0, 0.2] }
-    );
-
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+export default function Contact() {
+  const [ref, visible] = useInView(0.2);
 
   return (
     <section
@@ -104,44 +110,31 @@ function Contact() {
         </div>
 
         <div className="flex justify-center space-x-12 animate-[fadeIn_3s_ease-in-out]">
-          <a
+          <SocialLink
+            label="Instagram"
             href="https://www.instagram.com/jtinnoventions"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative group"
-            aria-label="Instagram"
-          >
-            <div className="absolute -inset-3 rounded-xl bg-gradient-to-r from-pink-500/20 to-purple-500/20 blur-lg opacity-60 group-hover:opacity-100 transition duration-500 animate-pulse"></div>
-            <div className="relative text-4xl sm:text-5xl text-slate-300 hover:text-pink-400 transition duration-300 transform group-hover:scale-110">
-              <FontAwesomeIcon icon={faInstagram} />
-            </div>
-          </a>
-          <a
+            icon={faInstagram}
+            gradient="from-pink-500/20 to-purple-500/20"
+            hover="hover:text-pink-400"
+            external
+          />
+          <SocialLink
+            label="Email"
             href="mailto:Jtinnoventions25@gmail.com"
-            className="relative group"
-            aria-label="Email"
-          >
-            <div className="absolute -inset-3 rounded-xl bg-gradient-to-r from-blue-500/20 to-cyan-500/20 blur-lg opacity-60 group-hover:opacity-100 transition duration-500 animate-pulse"></div>
-            <div className="relative text-4xl sm:text-5xl text-slate-300 hover:text-teal-400 transition duration-300 transform group-hover:scale-110">
-              <FontAwesomeIcon icon={faEnvelope} />
-            </div>
-          </a>
-          <a
+            icon={faEnvelope}
+            gradient="from-blue-500/20 to-cyan-500/20"
+            hover="hover:text-teal-400"
+          />
+          <SocialLink
+            label="Facebook"
             href="https://www.facebook.com/InnoventionsOfficial/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative group"
-            aria-label="Facebook"
-          >
-            <div className="absolute -inset-3 rounded-xl bg-gradient-to-r from-blue-600/20 to-blue-400/20 blur-lg opacity-60 group-hover:opacity-100 transition duration-500 animate-pulse"></div>
-            <div className="relative text-4xl sm:text-5xl text-slate-300 hover:text-blue-500 transition duration-300 transform group-hover:scale-110">
-              <FontAwesomeIcon icon={faFacebook} />
-            </div>
-          </a>
+            icon={faFacebook}
+            gradient="from-blue-600/20 to-blue-400/20"
+            hover="hover:text-blue-500"
+            external
+          />
         </div>
       </div>
     </section>
   );
 }
-
-export default Contact;

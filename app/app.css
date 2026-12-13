@@ -2,7 +2,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Monoton&display=swap");
 @import "tailwindcss";
 
-/*Fonts*/
 @font-face {
   font-family: "Vermin";
   src: url("./assets/vermin-vibes-2.regular.otf") format("opentype");
@@ -12,24 +11,19 @@
 
 @theme {
   --color-primary: #111;
-  --color-secondary: #0c6177;
-  --font-space: "Monaspace Neon", monospace;
   --font-monaspace: "Monaspace Neon", monospace;
-  --breakpoint-xs: 30rem; /* 480px*/
+  --breakpoint-xs: 30rem;
 }
 
 :root {
   --site-background: #020812;
   --site-background-secondary: #04121c;
   --site-surface: #071b26;
-  --site-surface-raised: #0a2631;
   --site-primary: #0c6177;
   --site-primary-hover: #10778a;
-  --site-secondary: #0d766f;
   --site-accent: #149488;
   --site-heading: #c3e5e5;
   --site-text: #a4b8bd;
-  --site-text-muted: #627b84;
   --site-border: rgba(20, 116, 132, 0.3);
   --site-border-hover: rgba(35, 150, 152, 0.5);
   --site-glow: rgba(13, 118, 111, 0.22);
@@ -45,53 +39,20 @@ html {
   font-family: monospace;
 }
 
-#date {
+#date,
+#headerText,
+.timer-value,
+.contact-card h2 {
   font-family: "Vermin", sans-serif;
+}
+
+#date {
   font-size: 2.5rem;
   color: #f0f0f0;
-  text-shadow: 0 0 5px rgba(0, 0, 0, 0.5),
-  0 0 4px rgba(0, 0, 0, 0.7),
-  0 0 7px rgba(20, 148, 136, 0.72);
-}
-
-#Timer {
-    font-family: "Vermin", sans-serif;
-}
-
-#headerText {
-  font-family: "Vermin", sans-serif;
-}
-
-.monoton-regular {
-  font-family: "Monoton", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.space-mono-regular {
-  font-family: "Space Mono", monospace;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.space-mono-bold {
-  font-family: "Space Mono", monospace;
-  font-weight: 700;
-  font-style: normal;
-}
-
-.space-mono-regular-italic {
-  font-family: "Space Mono", monospace;
-  font-weight: 400;
-  font-style: italic;
-}
-
-.space-mono-bold-italic {
-  font-family: "Space Mono", monospace;
-  font-weight: 700;
-  font-style: italic;
-  --font-Roboto: "Roboto", Arial, sans-serif;
-  --breakpoint-xs: 30rem; /* 480px*/
+  text-shadow:
+    0 0 5px rgba(0, 0, 0, 0.5),
+    0 0 4px rgba(0, 0, 0, 0.7),
+    0 0 7px rgba(20, 148, 136, 0.72);
 }
 
 nav li a {
@@ -146,19 +107,6 @@ nav li:not(:last-child) {
   }
 }
 
-@media screen and (min-width: 768px) {
-  .cards:has(.card:hover) .card a {
-    filter: blur(4px);
-    opacity: 0.6;
-    transition: all 0.2s ease;
-  }
-
-  .cards .card:hover a {
-    filter: none !important;
-    opacity: 1 !important;
-  }
-}
-
 @keyframes ripple {
   0% {
     transform: scale(0);
@@ -171,154 +119,11 @@ nav li:not(:last-child) {
 }
 
 @keyframes logoGlow {
-  0% {
+  0%, 100% {
     filter: drop-shadow(0 0 10px rgba(12, 97, 119, 0.5));
   }
   50% {
     filter: drop-shadow(0 0 25px rgba(20, 148, 136, 0.65));
-  }
-  100% {
-    filter: drop-shadow(0 0 10px rgba(12, 97, 119, 0.5));
-  }
-}
-
-@keyframes hero-glow {
-  0% {
-    box-shadow: 0 0 20px var(--site-glow);
-  }
-  50% {
-    box-shadow: 0 0 60px var(--site-glow-strong);
-  }
-  100% {
-    box-shadow: 0 0 20px var(--site-glow);
-  }
-}
-
-@keyframes float-1 {
-  0%,
-  100% {
-    transform: translate(20vw, 20vh) scale(1);
-  }
-  25% {
-    transform: translate(80vw, 30vh) scale(1.2);
-  }
-  50% {
-    transform: translate(60vw, 70vh) scale(0.8);
-  }
-  75% {
-    transform: translate(10vw, 60vh) scale(1.1);
-  }
-}
-
-@keyframes float-2 {
-  0%,
-  100% {
-    transform: translate(70vw, 40vh) scale(1);
-  }
-  25% {
-    transform: translate(30vw, 80vh) scale(0.9);
-  }
-  50% {
-    transform: translate(90vw, 20vh) scale(1.3);
-  }
-  75% {
-    transform: translate(50vw, 50vh) scale(0.7);
-  }
-}
-
-@keyframes float-3 {
-  0%,
-  100% {
-    transform: translate(40vw, 60vh) scale(1);
-  }
-  25% {
-    transform: translate(85vw, 25vh) scale(1.1);
-  }
-  50% {
-    transform: translate(15vw, 75vh) scale(0.9);
-  }
-  75% {
-    transform: translate(65vw, 35vh) scale(1.2);
-  }
-}
-
-@keyframes float-4 {
-  0%,
-  100% {
-    transform: translate(80vw, 70vh) scale(1);
-  }
-  25% {
-    transform: translate(20vw, 40vh) scale(0.8);
-  }
-  50% {
-    transform: translate(75vw, 15vh) scale(1.4);
-  }
-  75% {
-    transform: translate(35vw, 65vh) scale(1);
-  }
-}
-
-@keyframes float-5 {
-  0%,
-  100% {
-    transform: translate(50vw, 30vh) scale(1);
-  }
-  25% {
-    transform: translate(10vw, 70vh) scale(1.2);
-  }
-  50% {
-    transform: translate(70vw, 60vh) scale(0.8);
-  }
-  75% {
-    transform: translate(90vw, 40vh) scale(1.1);
-  }
-}
-
-@keyframes float-6 {
-  0%,
-  100% {
-    transform: translate(25vw, 80vh) scale(1);
-  }
-  25% {
-    transform: translate(75vw, 20vh) scale(0.9);
-  }
-  50% {
-    transform: translate(45vw, 45vh) scale(1.3);
-  }
-  75% {
-    transform: translate(5vw, 55vh) scale(0.7);
-  }
-}
-
-@keyframes float-7 {
-  0%,
-  100% {
-    transform: translate(60vw, 25vh) scale(1);
-  }
-  25% {
-    transform: translate(40vw, 75vh) scale(1.1);
-  }
-  50% {
-    transform: translate(85vw, 50vh) scale(0.9);
-  }
-  75% {
-    transform: translate(15vw, 35vh) scale(1.2);
-  }
-}
-
-@keyframes float-8 {
-  0%,
-  100% {
-    transform: translate(90vw, 55vh) scale(1);
-  }
-  25% {
-    transform: translate(25vw, 15vh) scale(0.8);
-  }
-  50% {
-    transform: translate(55vw, 85vh) scale(1.4);
-  }
-  75% {
-    transform: translate(75vw, 45vh) scale(1);
   }
 }
 
@@ -341,63 +146,17 @@ nav li:not(:last-child) {
   animation: logoGlow 2.5s ease-in-out infinite;
 }
 
-.animate-hero-glow {
-  animation: hero-glow 3s ease-in-out infinite;
-}
-
 .animate-fade-in {
   animation: fadeIn 1s ease-in-out forwards;
 }
 
-.animate-heading-glow {
-  animation: heading-glow 2.5s ease-in-out infinite alternate;
-}
-
-/* Floating Animations */
-@keyframes float-random {
-  0% {
-    transform: translate(0, 0);
-    opacity: 0.3;
-  }
-  50% {
-    transform: translate(var(--tx), var(--ty));
-    opacity: 0.6;
-  }
-  100% {
-    transform: translate(0, 0);
-    opacity: 0.3;
-  }
-}
-
-@keyframes typewriter {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    border-color: transparent;
-  }
-  50% {
-    border-color: white;
-  }
-}
-
-.typewriter {
-  animation: typewriter 4s steps(40) 1s forwards, blink 1s step-end infinite;
-  white-space: nowrap;
-  overflow: hidden;
-  border-right: 2px solid white;
-}
-
-#spotlight {
-  transition: background 0.1s ease-out;
-  mix-blend-mode: screen;
+.hero-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--site-primary-hover);
+  box-shadow: 0 0 8px var(--site-glow-strong);
+  transition: transform 0.2s ease-out;
+  will-change: transform, opacity;
 }
 
 .campus-bg {
@@ -435,10 +194,6 @@ nav li:not(:last-child) {
   .campus-bg-home img {
     opacity: 0.36;
   }
-}
-
-.contact-card h2 {
-  font-family: "Vermin", sans-serif;
 }
 
 .contact-card a {

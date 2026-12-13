@@ -1,51 +1,37 @@
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import Button from "./Button";
+import useInView from "./useInView";
 
-function About({ id }) {
-  const svgRef = useRef(null);
-  const svgRef2 = useRef(null);
+function WaveGlow({ id }) {
+  return (
+    <defs>
+      <filter id={id}>
+        <feDropShadow dx="0" dy="0" stdDeviation="8" floodColor="#0c6177" floodOpacity="0.4" />
+      </filter>
+    </defs>
+  );
+}
+
+export default function About({ id }) {
+  const mobileWave = useRef(null);
+  const desktopWave = useRef(null);
   const headingRef = useRef(null);
-  const contentRef = useRef(null);
+  const [contentRef, visible] = useInView(0.4);
   const [padding, setPadding] = useState(30);
 
   useEffect(() => {
-    const handleResize = () => {
-      const svg = window.innerWidth < 640 ? svgRef : svgRef2;
-      if (svg.current) {
-        const extra =
-          window.innerWidth >= 1280 ? -64 : window.innerWidth >= 1024 ? -20 : 0;
-        setPadding(
-          svg.current.getBoundingClientRect().height -
-            (headingRef.current?.getBoundingClientRect().height || 0) / 2 +
-            extra
-        );
-      }
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    if (contentRef.current) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.lastElementChild.classList.add("animate-fade-in");
-            } else {
-              entry.target.lastElementChild.classList.remove("animate-fade-in");
-            }
-          });
-        },
-        { threshold: [0, 0.4] }
-      );
-      observer.observe(contentRef.current);
+    function alignHeading() {
+      const width = window.innerWidth;
+      const wave = width < 640 ? mobileWave.current : desktopWave.current;
+      const offset = width >= 1280 ? -64 : width >= 1024 ? -20 : 0;
+      const headingHeight = headingRef.current.getBoundingClientRect().height;
+      setPadding(wave.getBoundingClientRect().height - headingHeight / 2 + offset);
     }
 
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      if (contentRef.current) observer.unobserve(contentRef.current);
-    };
+    alignHeading();
+    window.addEventListener("resize", alignHeading);
+    return () => window.removeEventListener("resize", alignHeading);
   }, []);
 
   return (
@@ -61,19 +47,9 @@ function About({ id }) {
           xmlns="http://www.w3.org/2000/svg"
           className="hidden sm:block"
         >
-          <defs>
-            <filter id="glow2">
-              <feDropShadow
-                dx="0"
-                dy="0"
-                stdDeviation="8"
-                floodColor="#0c6177"
-                floodOpacity="0.4"
-              />
-            </filter>
-          </defs>
+          <WaveGlow id="glow2" />
           <path
-            ref={svgRef2}
+            ref={desktopWave}
             preserveAspectRatio="none"
             fill="#000000"
             fillOpacity="0.7"
@@ -93,19 +69,9 @@ function About({ id }) {
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="none"
         >
-          <defs>
-            <filter id="glow">
-              <feDropShadow
-                dx="0"
-                dy="0"
-                stdDeviation="8"
-                floodColor="#0c6177"
-                floodOpacity="0.4"
-              />
-            </filter>
-          </defs>
+          <WaveGlow id="glow" />
           <path
-            ref={svgRef}
+            ref={mobileWave}
             fill="#000000"
             fillOpacity="0.7"
             d="M0,240L80,250C160,260,320,280,480,270C640,260,800,220,960,200C1120,180,1280,180,1360,180L1440,180L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"
@@ -120,7 +86,7 @@ function About({ id }) {
         </svg>
       </div>
 
-      <div className="relative max-w-320 mx-auto z-30 opacity-0">
+      <div className={`relative max-w-320 mx-auto z-30 opacity-0 ${visible ? "animate-fade-in" : ""}`}>
         <h1
           ref={headingRef}
           className="font-monaspace text-3xl xs:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-wide font-semibold capitalize text-slate-50"
@@ -129,12 +95,12 @@ function About({ id }) {
           WHAT IS INNOVENTIONS?
         </h1>
         <p className="my-7 sm:my-8 font-open-sans font-semibold md:font-medium tracking-wide text-sm/relaxed md:text-base lg:text-[17px]">
-          Innoventions ’26 is LGS Johar Town’s three-day national science olympiad. 
-          For three days, students from all over Pakistan will come together to learn, 
-          compete, and create. With 13 categories covering everything from physics and 
-          math to coding, engineering, robotics, astronomy, sustainability, and innovation 
+          Innoventions ’26 is LGS Johar Town’s three-day national science olympiad.
+          For three days, students from all over Pakistan will come together to learn,
+          compete, and create. With 13 categories covering everything from physics and
+          math to coding, engineering, robotics, astronomy, sustainability, and innovation
           challenges, participants will investigate, prototype, and showcase their work.
-          Driven by “Indulge. Invent. Innovate.” Innoventions ’26 is where curiosity meets 
+          Driven by “Indulge. Invent. Innovate.” Innoventions ’26 is where curiosity meets
           action and ideas become real.
         </p>
         <div>
@@ -142,13 +108,7 @@ function About({ id }) {
             <div className="absolute inset-0 rounded-lg bg-gradient-to-r blur-xs from-[var(--site-primary)]/20 via-[var(--site-accent)]/20 to-[var(--site-primary)]/20 opacity-30 group-hover:opacity-100 transition duration-500 animate-pulse"></div>
             <div className="backdrop-blur-xl">
               <Link to="/categories">
-                <Button
-                  text="Categories"
-                  color="rgba(17, 17, 17, 0.063)"
-                  // onClick={() =>
-                  //   (window.location.href = `${window.location.origin}/categories`)
-                  // }
-                />
+                <Button text="Categories" color="rgba(17, 17, 17, 0.063)" />
               </Link>
             </div>
           </div>
@@ -157,5 +117,3 @@ function About({ id }) {
     </section>
   );
 }
-
-export default About;
