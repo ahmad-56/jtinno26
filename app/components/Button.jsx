@@ -1,49 +1,41 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router";
 
-const Button = ({
-  text,
-  glowColor = "#149488",
-  onClick,
-  color = "#0c6177",
-}) => {
-  const btnRef = useRef(null);
+const glowMask = "radial-gradient(120px at var(--x, 0px) var(--y, 0px), white 0%, transparent 70%)";
+
+function localPosition({ currentTarget, clientX, clientY }) {
+  const { left, top } = currentTarget.getBoundingClientRect();
+  return { x: clientX - left, y: clientY - top };
+}
+
+export default function Button({ text, glowColor = "#149488", onClick, color = "#0c6177" }) {
   const [hovered, setHovered] = useState(false);
   const [ripples, setRipples] = useState([]);
+  const nextId = useRef(0);
 
-  const handleMouseMove = (e) => {
-    const rect = btnRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    btnRef.current.style.setProperty("--x", `${x}px`);
-    btnRef.current.style.setProperty("--y", `${y}px`);
-  };
+  function moveGlow(event) {
+    const { x, y } = localPosition(event);
+    event.currentTarget.style.setProperty("--x", `${x}px`);
+    event.currentTarget.style.setProperty("--y", `${y}px`);
+  }
 
-  const handleMouseLeave = () => {
-    btnRef.current.style.setProperty("--x", "0px");
-    btnRef.current.style.setProperty("--y", "0px");
+  function hideGlow({ currentTarget }) {
+    currentTarget.style.removeProperty("--x");
+    currentTarget.style.removeProperty("--y");
     setHovered(false);
-  };
+  }
 
-  const handleClick = (e) => {
-    const rect = btnRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const id = Date.now();
+  function handleClick(event) {
+    const ripple = { id: nextId.current++, ...localPosition(event) };
     onClick?.();
-
-    setRipples((prev) => [...prev, { id, x, y }]);
-    setTimeout(() => {
-      setRipples((prev) => prev.filter((r) => r.id !== id));
-    }, 500);
-  };
+    setRipples((items) => [...items, ripple]);
+  }
 
   return (
     <button
-      ref={btnRef}
       onMouseEnter={() => setHovered(true)}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseMove={moveGlow}
+      onMouseLeave={hideGlow}
       onClick={handleClick}
       className="relative px-6 py-2 rounded-md text-white font-medium overflow-hidden transition duration-150 active:scale-95 border border-white/20 backdrop-blur-md cursor-pointer"
       style={{ background: color }}
@@ -54,25 +46,19 @@ const Button = ({
           borderColor: glowColor,
           borderWidth: "2px",
           opacity: hovered ? 1 : 0,
-          maskImage: "radial-gradient(120px at var(--x, 0px) var(--y, 0px), white 0%, transparent 70%)",
-          WebkitMaskImage: "radial-gradient(120px at var(--x, 0px) var(--y, 0px), white 0%, transparent 70%)",
+          maskImage: glowMask,
+          WebkitMaskImage: glowMask,
           transition: "mask-position 0.05s linear, opacity 0.3s ease-out",
           boxShadow: hovered ? `0 0 10px ${glowColor}` : "none",
         }}
       />
 
-      {ripples.map((ripple) => (
+      {ripples.map(({ id, x, y }) => (
         <span
-          key={ripple.id}
+          key={id}
           className="absolute rounded-full bg-white/20 animate-ripple"
-          style={{
-            left: ripple.x - 50,
-            top: ripple.y - 50,
-            width: 100,
-            height: 100,
-            pointerEvents: "none",
-            zIndex: 5,
-          }}
+          style={{ left: x - 50, top: y - 50, width: 100, height: 100, pointerEvents: "none", zIndex: 5 }}
+          onAnimationEnd={() => setRipples((items) => items.filter((r) => r.id !== id))}
         />
       ))}
 
@@ -81,9 +67,7 @@ const Button = ({
       </span>
     </button>
   );
-};
-
-export default Button;
+}
 
 export function DownloadIcon() {
   return (

@@ -9,8 +9,6 @@
 
 @theme {
   --color-primary: #111;
-  --color-secondary: #0c6177;
-  --font-space: "Monaspace Neon", monospace;
   --font-monaspace: "Monaspace Neon", monospace;
   --breakpoint-xs: 30rem;
 }
@@ -19,14 +17,12 @@
   --site-background: #020812;
   --site-background-secondary: #04121c;
   --site-surface: #071b26;
-  --site-surface-raised: #0a2631;
   --site-primary: #0c6177;
   --site-primary-hover: #10778a;
   --site-secondary: #0d766f;
   --site-accent: #149488;
   --site-heading: #c3e5e5;
   --site-text: #a4b8bd;
-  --site-text-muted: #627b84;
   --site-border: rgba(20, 116, 132, 0.3);
   --site-border-hover: rgba(35, 150, 152, 0.5);
   --site-glow: rgba(13, 118, 111, 0.22);
@@ -44,19 +40,19 @@ html {
   font-family: monospace;
 }
 
-#date {
+#date,
+#headerText,
+.timer-value {
   font-family: "Vermin", sans-serif;
+}
+
+#date {
   font-size: 2.5rem;
   color: #f0f0f0;
   text-shadow:
     0 0 5px rgba(0, 0, 0, 0.5),
     0 0 4px rgba(0, 0, 0, 0.7),
     0 0 7px rgba(20, 148, 136, 0.72);
-}
-
-#Timer,
-#headerText {
-  font-family: "Vermin", sans-serif;
 }
 
 nav li a {
@@ -197,6 +193,15 @@ nav li:not(:last-child) {
 
 .animate-fade-in {
   animation: fadeIn 1s ease-in-out forwards;
+}
+
+.hero-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--site-primary-hover);
+  box-shadow: 0 0 8px var(--site-glow-strong);
+  transition: transform 0.2s ease-out;
+  will-change: transform, opacity;
 }
 
 @media (max-width: 768px) {
