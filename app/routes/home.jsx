@@ -34,7 +34,7 @@ export const meta = () => {
       content: "3-day Science Olympiad by LGS JT. Science, Math, IT, Robotics & Astronomy competitions for students across Pakistan. Register now!" 
     },
 
-    { name: "theme-color", content: "#102b37" },
+    { name: "theme-color", content: "#1f1f1f" },
     { name: "msapplication-TileColor", content: "#102b37" },
     { name: "language", content: "English" },
     { name: "revisit-after", content: "7 days" },
