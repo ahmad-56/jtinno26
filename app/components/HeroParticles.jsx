@@ -42,7 +42,7 @@ export default function HeroParticles({ heroRef }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    const pending = Array.from(document.images).filter((image) => !image.complete);
+    const pending = Array.from(heroRef.current.querySelectorAll("img")).filter((image) => !image.complete);
     const controller = new AbortController();
     const { signal } = controller;
     let timeout;
@@ -52,7 +52,7 @@ export default function HeroParticles({ heroRef }) {
       controller.abort();
       timeout = setTimeout(() => {
         const mobile = window.innerWidth < 768 || mobileDevice.test(navigator.userAgent);
-        setCount(mobile ? 40 : 75);
+        setCount(mobile ? 60 : 112);
       }, 500);
     }
 
@@ -66,7 +66,7 @@ export default function HeroParticles({ heroRef }) {
       clearTimeout(timeout);
       controller.abort();
     };
-  }, []);
+  }, [heroRef]);
 
   useEffect(() => {
     if (!count) return;

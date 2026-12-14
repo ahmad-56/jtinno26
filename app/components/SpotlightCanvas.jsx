@@ -16,8 +16,8 @@ export default function SpotlightCanvas() {
 
     function draw({ clientX: x, pageY: y }) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const gradient = ctx.createRadialGradient(x, y, 0, x, y, 200);
-      gradient.addColorStop(0, "rgba(13, 118, 111, 0.22)");
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, 140);
+      gradient.addColorStop(0, "rgba(13, 118, 111, 0.1)");
       gradient.addColorStop(1, "rgba(12, 97, 119, 0)");
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, canvas.width, canvas.height);

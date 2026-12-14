@@ -7,11 +7,9 @@ import CountdownTimer from "./Timer";
 function Badge({ position, dot, color, stacked = false, children }) {
   return (
     <div className={`absolute ${position}`}>
-      <div className="border border-[var(--site-border)] rounded-md p-2 animate-pulse">
-        <div className={`flex items-center ${stacked ? "flex-col space-y-1" : "space-x-2"}`}>
-          <div className={`w-2 h-2 ${dot} rounded-full animate-ping`} />
-          <span className={`${color} font-mono text-[10px]`}>{children}</span>
-        </div>
+      <div className={`flex items-center p-2 animate-pulse ${stacked ? "flex-col space-y-1" : "space-x-2"}`}>
+        <div className={`w-2 h-2 ${dot} rounded-full animate-ping`} />
+        <span className={`${color} font-mono text-[10px]`}>{children}</span>
       </div>
     </div>
   );
@@ -75,12 +73,12 @@ export default function Hero({ id = "hero" }) {
           <div className="relative flex-shrink-0 animate-[fadeIn_1.5s_ease-in-out]">
             <img
               src={Logo}
-              className="h-[39vh] lg:h-[50vh] filter drop-shadow-2xl animate-logo-glow relative z-10"
+              className="h-[39vh] lg:h-[50vh] animate-logo-glow relative z-10"
               alt="Logo"
               loading="eager"
             />
 
-            <div className="absolute inset-1 h-full w-full bg-[var(--site-primary)]/20 blur-2xl rounded-full animate-pulse" />
+            <div className="absolute inset-1 h-full w-full bg-[var(--site-primary)]/10 blur-2xl rounded-full animate-pulse" />
             <div className="absolute inset-0 rounded-full border border-[var(--site-border)] animate-pulse" />
             <div className="absolute -inset-2 rounded-full border border-[var(--site-glow)] animate-pulse delay-500" />
           </div>
