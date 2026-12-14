@@ -1,52 +1,16 @@
-import { useEffect, useState } from "react";
+import { useRef } from "react";
 import { Link } from "react-router";
-import { faChevronLeft, faChevronRight, faPause, faPlay } from "@fortawesome/free-solid-svg-icons";
+import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import categoryData from "../categoryData";
-import useInView from "./useInView";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)");
 const arrowStyle = "grid size-[44px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--site-border)] bg-[var(--site-ink)]/80 text-lg text-[var(--site-heading)] hover:border-[var(--site-link)]";
 
 export default function CategoryMarquee() {
-  const [track, visible] = useInView(0);
-  const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-
-  useEffect(() => {
-    if (!visible || paused || hovered) return;
-
-    const row = track.current;
-    const motion = reducedMotion();
-    let frame;
-    let position = row.scrollLeft;
-    let lastTime;
-
-    function advance(time) {
-      // The second set of logos makes the return to the start seamless.
-      const cycle = row.scrollWidth / 2;
-      const elapsed = Math.min(time - (lastTime ?? time), 64);
-      lastTime = time;
-      position = (position + (cycle * elapsed) / 56000) % cycle;
-      row.scrollLeft = position;
-      frame = requestAnimationFrame(advance);
-    }
-
-    function syncMotion() {
-      cancelAnimationFrame(frame);
-      if (!motion.matches) frame = requestAnimationFrame(advance);
-    }
-
-    syncMotion();
-    motion.addEventListener("change", syncMotion);
-    return () => {
-      cancelAnimationFrame(frame);
-      motion.removeEventListener("change", syncMotion);
-    };
-  }, [track, visible, paused, hovered]);
+  const track = useRef(null);
 
   function move(direction) {
-    setPaused(true);
     const row = track.current;
     const cycle = row.scrollWidth / 2;
     const step = cycle / categoryData.length;
@@ -89,21 +53,14 @@ export default function CategoryMarquee() {
         Categories
       </h2>
 
-      <div className="mx-auto my-6 flex max-w-[1600px] items-center sm:my-8 sm:gap-3">
+      <div className="mx-auto mt-6 flex max-w-[1600px] items-center sm:mt-8 sm:gap-3">
         <button type="button" className={arrowStyle} onClick={() => move(-1)} aria-label="Previous category">
           <FontAwesomeIcon icon={faChevronLeft} />
         </button>
         <ul
           aria-label="Competition categories"
           ref={track}
-          className={`flex min-w-0 flex-1 snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] motion-reduce:snap-x ${
-            paused ? "snap-x" : ""
-          }`}
-          onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
-          onPointerLeave={() => setHovered(false)}
-          onPointerDown={() => setPaused(true)}
-          onWheel={(event) => { if (event.deltaX) setPaused(true); }}
-          onFocus={() => setPaused(true)}
+          className="flex min-w-0 flex-1 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none]"
         >
           {[...categoryData, ...categoryData].map(({ title, slug, img }, index) => {
             const copy = index >= categoryData.length;
@@ -126,21 +83,6 @@ export default function CategoryMarquee() {
         </ul>
         <button type="button" className={arrowStyle} onClick={() => move(1)} aria-label="Next category">
           <FontAwesomeIcon icon={faChevronRight} />
-        </button>
-      </div>
-
-      <div className="flex items-center justify-center gap-5 text-[var(--site-link)]">
-        <Link to="/categories" className="py-3 underline underline-offset-4 hover:text-white">
-          View all categories
-        </Link>
-        <button
-          type="button"
-          aria-label={paused ? "Play category marquee" : "Pause category marquee"}
-          onClick={() => setPaused(!paused)}
-          className="flex min-h-[44px] cursor-pointer items-center gap-2 hover:text-white motion-reduce:hidden"
-        >
-          <FontAwesomeIcon icon={paused ? faPlay : faPause} />
-          {paused ? "Play" : "Pause"}
         </button>
       </div>
     </section>
