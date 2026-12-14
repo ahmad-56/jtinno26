@@ -191,6 +191,38 @@ nav li:not(:last-child) {
   }
 }
 
+@keyframes category-scroll {
+  to { transform: translateX(-100%); }
+}
+
+/* Keep one scrollable list for keyboard navigation and reduced motion. */
+.category-marquee [aria-hidden="true"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .category-marquee:not(:has(:focus-visible)) {
+    overflow: clip;
+    mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent);
+  }
+
+  .category-marquee:not(:has(:focus-visible)) ul {
+    display: flex;
+    animation: category-scroll 56s linear infinite;
+  }
+
+  .category-marquee[data-paused="true"] ul,
+  .category-marquee:active ul {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) {
+    .category-marquee:hover ul {
+      animation-play-state: paused;
+    }
+  }
+}
+
 .contact-card a {
   display: flex;
   margin-inline: auto;

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import Button from "./Button";
+import CategoryMarquee from "./CategoryMarquee";
 import useInView from "./useInView";
 
 function WaveGlow({ id }) {
@@ -89,6 +90,7 @@ export default function About({ id }) {
           </div>
         </div>
       </div>
+      <CategoryMarquee />
     </section>
   );
 }

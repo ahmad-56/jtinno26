@@ -1,11 +1,11 @@
 function Sponsors() {
   return (
     <section
-      className="relative flex min-h-[35vh] w-full scroll-mt-10 flex-col items-center justify-center overflow-hidden border-y-[0.3rem] border-[var(--site-border)] bg-[var(--site-background-secondary)]/40 py-10 sm:py-12"
+      className="relative flex min-h-[35vh] w-full scroll-mt-10 flex-col items-center justify-center overflow-hidden border-y-[0.3rem] border-[var(--site-border)] bg-[var(--site-ink)]/85 py-10 sm:py-12"
       id="sponsors"
       aria-labelledby="sponsors-heading"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(100,170,181,0.13),_transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(100,170,181,0.08),_transparent_70%)]" />
 
       <div className="relative z-10 mb-8 px-5 text-center">
         <h1
