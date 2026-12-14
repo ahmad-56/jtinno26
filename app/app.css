@@ -9,7 +9,7 @@
 
 @theme {
   --color-primary: #111;
-  --color-surface: #1f1f1f;
+  --color-surface: #0e141d;
   --font-monaspace: "Monaspace Neon", monospace;
   --breakpoint-xs: 30rem;
 }
