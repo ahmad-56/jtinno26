@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import categoryData from "../categoryData";
+import { ButtonLink } from "./Button";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)");
 const arrowStyle = "grid size-[44px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--site-border)] bg-[var(--site-ink)]/80 text-lg text-[var(--site-heading)] hover:border-[var(--site-link)]";
@@ -84,6 +85,10 @@ export default function CategoryMarquee() {
         <button type="button" className={arrowStyle} onClick={() => move(1)} aria-label="Next category">
           <FontAwesomeIcon icon={faChevronRight} />
         </button>
+      </div>
+
+      <div className="mt-6 sm:mt-8">
+        <ButtonLink to="/categories">View all categories</ButtonLink>
       </div>
     </section>
   );

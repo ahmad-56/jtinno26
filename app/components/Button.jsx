@@ -1,6 +1,25 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const glowMask = "radial-gradient(120px at var(--x, 0px) var(--y, 0px), white 0%, transparent 70%)";
+
+export function ButtonLink({ to, children }) {
+  return (
+    <Link
+      to={to}
+      className="button-link group relative isolate inline-flex min-h-[46px] items-center justify-center gap-5 px-6 text-[14px] font-semibold uppercase tracking-[0.08em] text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--site-link)] sm:text-[15px]"
+    >
+      {children}
+      <FontAwesomeIcon
+        icon={faArrowRight}
+        aria-hidden="true"
+        className="text-[var(--site-link)] motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+      />
+    </Link>
+  );
+}
 
 function localPosition({ currentTarget, clientX, clientY }) {
   const { left, top } = currentTarget.getBoundingClientRect();

@@ -1,7 +1,6 @@
 import { useRef } from "react";
-import { useNavigate } from "react-router";
 import Logo from "../assets/New logo no bg.png";
-import Button from "./Button";
+import { ButtonLink } from "./Button";
 import HeroParticles from "./HeroParticles";
 import CountdownTimer from "./Timer";
 
@@ -29,7 +28,6 @@ function Divider({ spacing }) {
 }
 
 export default function Hero({ id = "hero" }) {
-  const navigate = useNavigate();
   const heroRef = useRef(null);
 
   return (
@@ -102,16 +100,7 @@ export default function Hero({ id = "hero" }) {
       <Divider spacing="mb-2 mt-[-1rem]" />
 
       <div className="w-full flex justify-center z-20 mb-6 animate-[fadeIn_3s_ease-in-out]">
-        <div className="relative group">
-          <div className="absolute -inset-3 rounded-xl bg-gradient-to-r from-[var(--site-primary)]/20 via-[var(--site-accent)]/20 to-[var(--site-primary)]/20 blur-lg opacity-60 group-hover:opacity-100 transition duration-500 animate-pulse" />
-          <div className="relative rounded-lg p-1">
-            <div className="backdrop-blur-sm rounded-lg transition duration-300">
-              <div onClick={() => navigate("/preview")}>
-                <Button text="REGISTER NOW" color="rgba(17, 17, 17, 0.063)" />
-              </div>
-            </div>
-          </div>
-        </div>
+        <ButtonLink to="/preview">Register now</ButtonLink>
       </div>
 
       <Divider spacing="mb-1 mt-[-0.7em]" />
