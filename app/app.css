@@ -53,28 +53,24 @@ html {
     0 0 7px rgba(20, 148, 136, 0.72);
 }
 
-.button-link::before,
-.button-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
-  background: color-mix(in srgb, var(--site-link) 60%, var(--site-ink));
-  transition: background-color 150ms ease;
+.button-link {
+  --button-teal: color-mix(in srgb, var(--site-link) 55%, var(--site-accent));
+  border: 1.5px solid var(--button-teal);
+  background-color: var(--button-teal);
+  color: var(--site-background);
 }
 
-.button-link::after {
-  inset: 1px;
-  background: #09242e;
+.button-link:is(:hover, :focus-visible) {
+  --button-teal: var(--site-link);
 }
 
-.button-link:is(:hover, :focus-visible)::before {
-  background: var(--site-link);
+.button-link-outline {
+  background-color: var(--site-background);
+  color: var(--button-teal);
 }
 
-.button-link:is(:hover, :focus-visible)::after {
-  background: #0a3841;
+.button-link-outline:is(:hover, :focus-visible) {
+  background-color: var(--site-ink);
 }
 
 nav li a {

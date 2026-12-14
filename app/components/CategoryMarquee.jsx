@@ -88,7 +88,7 @@ export default function CategoryMarquee() {
       </div>
 
       <div className="mt-6 sm:mt-8">
-        <ButtonLink to="/categories">View all categories</ButtonLink>
+        <ButtonLink to="/categories" outlined>View all categories</ButtonLink>
       </div>
     </section>
   );
