@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "@fontsource-variable/dm-sans";
 
 @font-face {
   font-family: "Vermin";
@@ -10,7 +9,7 @@
 
 @theme {
   --color-primary: #111;
-  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-monaspace: "Monaspace Neon", monospace;
   --breakpoint-xs: 30rem;
 }
 
@@ -33,7 +32,10 @@
 html {
   scroll-behavior: smooth;
   font-size: 14px;
-  font-family: var(--font-sans);
+}
+
+* {
+  font-family: monospace;
 }
 
 #date,
