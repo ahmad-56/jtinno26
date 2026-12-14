@@ -7,7 +7,7 @@ import CountdownTimer from "./Timer";
 function Badge({ position, dot, color, stacked = false, children }) {
   return (
     <div className={`absolute ${position}`}>
-      <div className="bg-black/30 backdrop-blur-sm border border-[var(--site-border)] rounded-md p-2 animate-pulse">
+      <div className="border border-[var(--site-border)] rounded-md p-2 animate-pulse">
         <div className={`flex items-center ${stacked ? "flex-col space-y-1" : "space-x-2"}`}>
           <div className={`w-2 h-2 ${dot} rounded-full animate-ping`} />
           <span className={`${color} font-mono text-[10px]`}>{children}</span>
