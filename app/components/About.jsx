@@ -1,6 +1,3 @@
-import { Link } from "react-router";
-import Button from "./Button";
-import CategoryMarquee from "./CategoryMarquee";
 import useInView from "./useInView";
 
 function WaveGlow({ id }) {
@@ -70,7 +67,7 @@ export default function About({ id }) {
         >
           WHAT IS INNOVENTIONS?
         </h1>
-        <p className="mx-auto my-7 max-w-[76ch] text-pretty text-[16px] leading-relaxed sm:my-8 md:text-[18px]">
+        <p className="mx-auto mt-7 max-w-[76ch] text-pretty text-[16px] leading-relaxed sm:mt-8 md:text-[18px]">
           Innoventions ’26 is LGS Johar Town’s three-day national science olympiad.
           For three days, students from all over Pakistan will come together to learn,
           compete, and create. With 13 categories covering everything from physics and
@@ -79,18 +76,7 @@ export default function About({ id }) {
           Driven by “Indulge. Invent. Innovate.” Innoventions ’26 is where curiosity meets
           action and ideas become real.
         </p>
-        <div>
-          <div className="relative group inline-block p-1">
-            <div className="absolute inset-0 rounded-lg bg-gradient-to-r blur-xs from-[var(--site-primary)]/20 via-[var(--site-accent)]/20 to-[var(--site-primary)]/20 opacity-30 group-hover:opacity-100 transition duration-500 animate-pulse"></div>
-            <div className="backdrop-blur-xl">
-              <Link to="/categories">
-                <Button text="Categories" color="rgba(17, 17, 17, 0.063)" />
-              </Link>
-            </div>
-          </div>
-        </div>
       </div>
-      <CategoryMarquee />
     </section>
   );
 }

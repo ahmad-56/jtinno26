@@ -1,6 +1,7 @@
 import Hero from "../components/Hero";
 import SpotlightCanvas from "../components/SpotlightCanvas";
 import About from "../components/About";
+import CategoryMarquee from "../components/CategoryMarquee";
 import Sponsors from "../components/Sponsors";
 import Contact from "../components/Contact";
 
@@ -54,6 +55,7 @@ export default function Home() {
       <Hero id="hero" />
       <div className="w-full border-4 border-[var(--site-border)]">
         <About id="about" />
+        <CategoryMarquee />
         <Sponsors id="sponsors" />
         <Contact id="contact" />
       </div>

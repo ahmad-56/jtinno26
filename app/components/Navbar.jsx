@@ -122,7 +122,7 @@ export default function Navbar() {
       { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.1, 0.25, 0.5] }
     );
 
-    for (const id of ["hero", "about", "sponsors", "contact"]) {
+    for (const id of ["hero", "about", "categories", "sponsors", "contact"]) {
       const section = document.getElementById(id);
       if (section) observer.observe(section);
     }
@@ -218,8 +218,8 @@ export default function Navbar() {
             <div className="flex items-center justify-center">
               <MenuLink
                 to="/categories"
-                active={pathname.startsWith("/categories")}
-                onClick={() => selectSection("sponsors")}
+                active={homeSection === "categories" || pathname.startsWith("/categories")}
+                onClick={() => selectSection("categories")}
               >
                 Categories
               </MenuLink>
