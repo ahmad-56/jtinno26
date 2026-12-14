@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource-variable/dm-sans";
 
 @font-face {
   font-family: "Vermin";
@@ -10,7 +10,7 @@
 
 @theme {
   --color-primary: #111;
-  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
   --breakpoint-xs: 30rem;
 }
 
