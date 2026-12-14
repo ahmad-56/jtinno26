@@ -56,7 +56,7 @@ const categoryData = [
     fullTitle: "Fantasm",
     slug: "fantasm",
     subject: "Fiction",
-    compulsory: false,
+    compulsory: true,
     img: Fantasm,
     pdfLink: "/StudyGuides/Fantasm.pdf",
     description:
