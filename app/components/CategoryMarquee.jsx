@@ -4,6 +4,7 @@ import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import categoryData from "../categoryData";
 import { ButtonLink } from "./Button";
+import Tag from "./Tag";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)");
 const arrowStyle = "grid size-[44px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--site-border)] bg-surface/80 text-lg text-[var(--site-heading)] hover:border-[var(--site-link)]";
@@ -63,7 +64,7 @@ export default function CategoryMarquee() {
           ref={track}
           className="flex min-w-0 flex-1 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none]"
         >
-          {[...categoryData, ...categoryData].map(({ title, slug, img }, index) => {
+          {[...categoryData, ...categoryData].map(({ title, slug, img, compulsory }, index) => {
             const copy = index >= categoryData.length;
             return (
               <li
@@ -77,6 +78,7 @@ export default function CategoryMarquee() {
                   className="block rounded-md focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--site-link)]"
                 >
                   <img src={img} alt={title} loading="lazy" className="mx-auto aspect-square w-full max-w-44 object-contain" />
+                  {compulsory && <Tag text="Compulsory" compact />}
                 </Link>
               </li>
             );
