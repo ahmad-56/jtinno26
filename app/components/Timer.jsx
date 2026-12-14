@@ -35,7 +35,7 @@ export default function CountdownTimer({
 
   if (!current) {
     return (
-      <span className="text-lg font-semibold tracking-wide text-[var(--site-primary-hover)]">
+      <span className="text-lg font-semibold tracking-wide text-[var(--site-link)]">
         {expiredText}
       </span>
     );
@@ -53,7 +53,7 @@ export default function CountdownTimer({
           >
             {String(value).padStart(2, "0")}
           </span>
-          <span className="timer-value mt-1 text-xs uppercase tracking-widest text-[var(--site-heading)] sm:text-[13px]">
+          <span className="mt-1 text-xs uppercase tracking-widest text-[var(--site-heading)] sm:text-[13px]">
             {unit}
           </span>
         </div>

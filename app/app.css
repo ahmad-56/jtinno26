@@ -1,6 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Monoton&display=swap");
 @import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans";
 
 @font-face {
   font-family: "Vermin";
@@ -11,14 +10,15 @@
 
 @theme {
   --color-primary: #111;
-  --font-monaspace: "Monaspace Neon", monospace;
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
   --breakpoint-xs: 30rem;
 }
 
 :root {
   --site-background: #020812;
   --site-background-secondary: #04121c;
-  --site-surface: #071b26;
+  --site-ink: #020e16;
+  --site-link: #76d4cc;
   --site-primary: #0c6177;
   --site-primary-hover: #10778a;
   --site-accent: #149488;
@@ -33,16 +33,12 @@
 html {
   scroll-behavior: smooth;
   font-size: 14px;
-}
-
-* {
-  font-family: monospace;
+  font-family: var(--font-sans);
 }
 
 #date,
 #headerText,
-.timer-value,
-.contact-card h2 {
+.timer-value {
   font-family: "Vermin", sans-serif;
 }
 
@@ -101,7 +97,7 @@ nav li:not(:last-child) {
   text-shadow: 0 0 10px var(--site-glow-strong);
 }
 
-@media screen and (min-width: 40rem) {
+@media screen and (min-width: 64rem) {
   nav li:not(:last-child) {
     border-bottom: 0;
   }
@@ -182,10 +178,7 @@ nav li:not(:last-child) {
 }
 
 .campus-bg-home::after {
-  /* Fine diagonal weave over the campus photo, with more shade behind the logo. */
   background:
-    repeating-linear-gradient(135deg, #b5dfed0b 0 1px, transparent 1px 4px),
-    conic-gradient(#d0eff608 25%, #00071126 0 50%, #d0eff608 0 75%, #00071126 0) 0 0 / 6px 6px,
     linear-gradient(180deg, #07141b55, #07141b33 38%, #08151dc9 88%),
     linear-gradient(90deg, #08141b33, #08192299 40%, #08192299 60%, #08141b33);
 }

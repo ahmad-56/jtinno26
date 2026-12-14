@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import Button from "./Button";
 import useInView from "./useInView";
@@ -14,45 +13,24 @@ function WaveGlow({ id }) {
 }
 
 export default function About({ id }) {
-  const mobileWave = useRef(null);
-  const desktopWave = useRef(null);
-  const headingRef = useRef(null);
   const [contentRef, visible] = useInView(0.4);
-  const [padding, setPadding] = useState(30);
-
-  useEffect(() => {
-    function alignHeading() {
-      const width = window.innerWidth;
-      const wave = width < 640 ? mobileWave.current : desktopWave.current;
-      const offset = width >= 1280 ? -64 : width >= 1024 ? -20 : 0;
-      const headingHeight = headingRef.current.getBoundingClientRect().height;
-      setPadding(wave.getBoundingClientRect().height - headingHeight / 2 + offset);
-    }
-
-    alignHeading();
-    window.addEventListener("resize", alignHeading);
-    return () => window.removeEventListener("resize", alignHeading);
-  }, []);
 
   return (
     <section
       id={id}
       ref={contentRef}
-      style={{ paddingTop: padding }}
-      className="relative overflow-hidden pb-8 sm:pb-10 md:pb-12 lg:pb-14 px-4 xs:px-8 md:px-15 w-full text-center text-slate-300"
+      className="relative overflow-hidden bg-[var(--site-ink)]/60 pb-8 sm:pb-10 md:pb-12 lg:pb-14 w-full text-center text-slate-300"
     >
-      <div className="absolute w-full left-0 top-0 lg:-top-5 xl:-top-16 z-5">
+      <div className="relative w-full lg:-mt-5 xl:-mt-16 z-5">
         <svg
-          viewBox="0 0 1440 320"
+          viewBox="0 0 1440 180"
           xmlns="http://www.w3.org/2000/svg"
-          className="hidden sm:block"
+          className="hidden w-full overflow-visible sm:block"
         >
           <WaveGlow id="glow2" />
           <path
-            ref={desktopWave}
             preserveAspectRatio="none"
-            fill="#000000"
-            fillOpacity="0.7"
+            fill="var(--site-ink)"
             d="M0,160L80,165.3C160,171,320,181,480,176C640,171,800,149,960,138.7C1120,128,1280,128,1360,128L1440,128L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"
           />
           <path
@@ -64,16 +42,14 @@ export default function About({ id }) {
           />
         </svg>
         <svg
-          className="sm:hidden"
-          viewBox="0 0 1440 320"
+          className="w-full overflow-visible sm:hidden"
+          viewBox="0 0 1440 276"
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="none"
         >
           <WaveGlow id="glow" />
           <path
-            ref={mobileWave}
-            fill="#000000"
-            fillOpacity="0.7"
+            fill="var(--site-ink)"
             d="M0,240L80,250C160,260,320,280,480,270C640,260,800,220,960,200C1120,180,1280,180,1360,180L1440,180L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"
           />
           <path
@@ -86,15 +62,14 @@ export default function About({ id }) {
         </svg>
       </div>
 
-      <div className={`relative max-w-320 mx-auto z-30 opacity-0 ${visible ? "animate-fade-in" : ""}`}>
+      <div className={`relative mx-auto px-4 pt-6 xs:px-8 md:px-15 z-30 opacity-0 ${visible ? "animate-fade-in" : ""}`}>
         <h1
-          ref={headingRef}
-          className="font-monaspace text-3xl xs:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-wide font-semibold capitalize text-slate-50"
+          className="mx-auto max-w-320 text-3xl xs:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-wide font-semibold capitalize text-slate-50"
           id="headerText"
         >
           WHAT IS INNOVENTIONS?
         </h1>
-        <p className="my-7 sm:my-8 font-open-sans font-semibold md:font-medium tracking-wide text-sm/relaxed md:text-base lg:text-[17px]">
+        <p className="mx-auto my-7 max-w-[76ch] text-pretty text-[16px] leading-relaxed sm:my-8 md:text-[18px]">
           Innoventions ’26 is LGS Johar Town’s three-day national science olympiad.
           For three days, students from all over Pakistan will come together to learn,
           compete, and create. With 13 categories covering everything from physics and

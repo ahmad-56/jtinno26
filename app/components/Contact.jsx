@@ -66,14 +66,14 @@ export default function Contact() {
               key={contact.email}
               className="contact-card min-w-0 rounded-xl border border-[var(--site-border-hover)] bg-[var(--site-background-secondary)] px-5 py-7 text-center sm:px-8 sm:py-8"
             >
-              <h2 className="text-xl text-[var(--site-heading)] sm:text-2xl md:text-xl lg:text-2xl">
+              <h2 className="text-xl font-semibold text-[var(--site-heading)] sm:text-2xl md:text-xl lg:text-2xl">
                 {contact.name}
               </h2>
               <p className="mt-2 text-sm uppercase tracking-[0.18em] text-[var(--site-text)]">
                 {contact.role}
               </p>
 
-              <address className="mt-4 text-sm text-slate-200 not-italic min-[360px]:text-base md:text-sm lg:text-base">
+              <address className="mt-4 text-base text-slate-200 not-italic sm:text-[15px]">
                 <a href={`tel:${contact.phoneHref}`}>
                   <FontAwesomeIcon icon={faPhone} className="w-4 shrink-0 text-teal-400" />
                   {contact.phoneLabel}
@@ -101,10 +101,10 @@ export default function Contact() {
         </div>
 
         <div className="text-center mb-8 animate-[fadeIn_2.5s_ease-in-out]">
-          <h2 className="text-lg font-semibold text-teal-600 mb-2 font-monaspace">
+          <h2 className="text-lg font-semibold text-[var(--site-link)] mb-2">
             Location
           </h2>
-          <p className="text-slate-300 max-w-2xl mx-auto font-open-sans font-medium tracking-wide text-sm md:text-base">
+          <p className="text-slate-300 max-w-2xl mx-auto text-base md:text-[16px]">
             364-E/1, M. A. Block E 1 Phase 1 Johar Town, Lahore, Punjab 54700
           </p>
         </div>

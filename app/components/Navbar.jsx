@@ -36,10 +36,10 @@ function MenuLink({ to, active, onClick, children }) {
 function CategoryLinks({ open, closeMenus }) {
   return (
     <div
-      className={`z-[70] overflow-hidden transition-all duration-300 sm:absolute sm:left-1/2 sm:top-full sm:max-h-none sm:w-[34rem] sm:-translate-x-1/2 sm:rounded-xl sm:border sm:border-[var(--site-border)] sm:bg-[var(--site-background-secondary)]/95 sm:p-3 sm:shadow-2xl sm:shadow-[var(--site-glow)] sm:backdrop-blur-xl ${
+      className={`z-[70] overflow-hidden transition-all duration-300 lg:absolute lg:left-1/2 lg:top-full lg:max-h-none lg:w-[34rem] lg:-translate-x-1/2 lg:rounded-xl lg:border lg:border-[var(--site-border)] lg:bg-[var(--site-ink)]/95 lg:p-3 lg:shadow-2xl lg:shadow-[var(--site-glow)] lg:backdrop-blur-xl ${
         open
-          ? "visible max-h-[70vh] translate-y-0 opacity-100 sm:visible sm:opacity-100"
-          : "invisible max-h-0 translate-y-2 opacity-0 sm:invisible sm:max-h-none sm:opacity-0"
+          ? "visible max-h-[70vh] translate-y-0 opacity-100 lg:visible lg:opacity-100"
+          : "invisible max-h-0 translate-y-2 opacity-0 lg:invisible lg:max-h-none lg:opacity-0"
       }`}
     >
       <div className="grid gap-1 py-2 sm:grid-cols-2 sm:py-0">
@@ -68,9 +68,7 @@ function CategoryLinks({ open, closeMenus }) {
                 aria-hidden="true"
               />
 
-              <span className="truncate" style={{ fontFamily: '"Vermin", sans-serif' }}>
-                {category.title}
-              </span>
+              <span className="truncate">{category.title}</span>
             </span>
 
             {category.compulsory && (
@@ -133,19 +131,14 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed inset-x-0 top-0 z-50 w-full border-4 border-[var(--site-border)] px-3 font-[Vermin] tracking-wider shadow-md shadow-[var(--site-glow)] backdrop-blur-md transition-all duration-300 xs:px-6 md:px-10 ${
-        isScrolled ? "bg-black/70 pb-1 pt-2" : "bg-black/40 pb-2 pt-3"
+      className={`fixed inset-x-0 top-0 z-50 w-full border-4 border-[var(--site-border)] px-3 tracking-wider shadow-md shadow-[var(--site-glow)] backdrop-blur-md transition-all duration-300 xs:px-6 md:px-10 ${
+        isScrolled ? "bg-[var(--site-ink)] pb-1 pt-2" : "bg-[var(--site-ink)]/95 pb-2 pt-3"
       }`}
       aria-label="Primary navigation"
     >
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,_#0c6177_1px,_transparent_1px)] bg-[length:20px_20px] opacity-30"
-        aria-hidden="true"
-      />
-
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--site-primary)] to-transparent opacity-60" />
 
-      <div className="relative mx-auto flex w-full flex-col px-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="relative mx-auto flex w-full flex-col px-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center justify-between">
           <Link
             to="/"
@@ -162,7 +155,7 @@ export default function Navbar() {
               className={`text-white drop-shadow-[0_0_10px_var(--site-glow-strong)] transition-all duration-300 ${
                 isScrolled
                   ? "text-base md:text-lg lg:text-xl"
-                  : "text-lg md:text-xl lg:text-2xl"
+                  : "text-base min-[350px]:text-lg md:text-xl lg:text-2xl"
               }`}
               id="headerText"
             >
@@ -172,13 +165,13 @@ export default function Navbar() {
               </span>
             </span>
 
-            <span className="hidden h-px w-16 bg-gradient-to-r from-[var(--site-primary)] to-transparent sm:block" />
+            <span className="hidden h-px w-16 bg-gradient-to-r from-[var(--site-primary)] to-transparent lg:block" />
           </Link>
 
           <button
             type="button"
             onClick={() => setIsOpen((open) => !open)}
-            className="relative z-10 cursor-pointer p-2 text-[var(--site-accent)] drop-shadow-[0_0_8px_var(--site-glow)] transition-all hover:drop-shadow-[0_0_12px_var(--site-glow-strong)] sm:hidden"
+            className="relative z-10 cursor-pointer p-2 text-[var(--site-accent)] drop-shadow-[0_0_8px_var(--site-glow)] transition-all hover:drop-shadow-[0_0_12px_var(--site-glow-strong)] lg:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={isOpen}
           >
@@ -199,27 +192,26 @@ export default function Navbar() {
         </div>
 
         <ul
-          className={`flex w-full flex-col items-center justify-center overflow-y-auto text-center uppercase tracking-wide text-white drop-shadow-[0_0_8px_var(--site-glow)] transition-all duration-500 ease-in-out sm:w-auto sm:flex-row sm:overflow-visible sm:opacity-100 ${
-            isScrolled ? "text-xs md:text-sm" : "text-sm md:text-base"
+          className={`flex w-full flex-col items-center justify-center overflow-y-auto text-center font-medium uppercase tracking-wide text-white drop-shadow-[0_0_8px_var(--site-glow)] transition-all duration-500 ease-in-out lg:w-auto lg:flex-row lg:overflow-visible lg:opacity-100 ${
+            isScrolled ? "text-base lg:text-[13px]" : "text-base"
           } ${
             isOpen
-              ? "mt-4 max-h-[78vh] opacity-100 sm:mt-0 sm:max-h-none"
-              : "mt-0 max-h-0 opacity-0 sm:max-h-none sm:opacity-100"
+              ? "mt-4 max-h-[78vh] opacity-100 lg:mt-0 lg:max-h-none"
+              : "mt-0 max-h-0 opacity-0 lg:max-h-none lg:opacity-100"
           }`}
-          id="headerText"
         >
-          <li className="relative w-full sm:w-auto">
+          <li className="relative w-full lg:w-auto">
             <MenuLink to="/#hero" active={homeSection === "hero"} onClick={closeMenus}>
               Home
             </MenuLink>
           </li>
-          <li className="relative w-full sm:w-auto">
+          <li className="relative w-full lg:w-auto">
             <MenuLink to="/#about" active={homeSection === "about"} onClick={() => selectSection("hero")}>
               About
             </MenuLink>
           </li>
           <li
-            className="relative w-full sm:w-auto"
+            className="relative w-full lg:w-auto"
             onMouseEnter={() => setIsCategoriesOpen(true)}
             onMouseLeave={() => setIsCategoriesOpen(false)}
           >
@@ -233,7 +225,7 @@ export default function Navbar() {
               </MenuLink>
               <button
                 type="button"
-                className="mr-2 rounded p-2 text-[var(--site-accent)] sm:hidden"
+                className="mr-2 rounded p-2 text-[var(--site-accent)] lg:hidden"
                 onClick={() => setIsCategoriesOpen((open) => !open)}
                 aria-label="Toggle category links"
                 aria-expanded={isCategoriesOpen}
@@ -242,7 +234,7 @@ export default function Navbar() {
               </button>
 
               <span
-                className={`pointer-events-none -ml-2 mr-1 hidden origin-center text-[var(--site-accent)] transition-all duration-300 ease-out sm:inline-flex ${
+                className={`pointer-events-none -ml-2 mr-1 hidden origin-center text-[var(--site-accent)] transition-all duration-300 ease-out lg:inline-flex ${
                   isCategoriesOpen
                     ? "translate-y-0.5 rotate-180 drop-shadow-[0_0_6px_var(--site-glow-strong)]"
                     : ""
@@ -254,19 +246,19 @@ export default function Navbar() {
 
             <CategoryLinks open={isCategoriesOpen} closeMenus={closeMenus} />
           </li>
-          <li className="group relative w-full sm:w-auto">
+          <li className="group relative w-full lg:w-auto">
             <MenuLink to="/preview" active={pathname === "/preview"} onClick={closeMenus}>
               <span className="absolute inset-0 bg-[var(--site-primary)]/20 backdrop-blur-sm transition-all duration-300 group-hover:bg-[var(--site-accent)]/25" />
 
               <span className="relative">Register</span>
             </MenuLink>
           </li>
-          <li className="relative w-full sm:w-auto">
+          <li className="relative w-full lg:w-auto">
             <MenuLink to="/#sponsors" active={homeSection === "sponsors"} onClick={() => selectSection("sponsors")}>
               Sponsors
             </MenuLink>
           </li>
-          <li className="relative w-full sm:w-auto">
+          <li className="relative w-full lg:w-auto">
             <MenuLink to="/#contact" active={homeSection === "contact"} onClick={() => selectSection("contact")}>
               Contact
             </MenuLink>
