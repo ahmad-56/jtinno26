@@ -36,7 +36,7 @@ function MenuLink({ to, active, onClick, children }) {
 function CategoryLinks({ open, closeMenus }) {
   return (
     <div
-      className={`z-[70] overflow-hidden transition-all duration-300 lg:absolute lg:left-1/2 lg:top-full lg:max-h-none lg:w-[34rem] lg:-translate-x-1/2 lg:rounded-xl lg:border lg:border-[var(--site-border)] lg:bg-header/95 lg:p-3 lg:shadow-2xl lg:shadow-[var(--site-glow)] lg:backdrop-blur-xl ${
+      className={`z-[70] overflow-hidden transition-all duration-300 lg:absolute lg:left-1/2 lg:top-full lg:max-h-none lg:w-[34rem] lg:-translate-x-1/2 lg:rounded-xl lg:border lg:border-[var(--site-border)] lg:bg-surface/95 lg:p-3 lg:shadow-2xl lg:shadow-[var(--site-glow)] lg:backdrop-blur-xl ${
         open
           ? "visible max-h-[70vh] translate-y-0 opacity-100 lg:visible lg:opacity-100"
           : "invisible max-h-0 translate-y-2 opacity-0 lg:invisible lg:max-h-none lg:opacity-0"
@@ -132,7 +132,7 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed inset-x-0 top-0 z-50 w-full border-4 border-[var(--site-border)] px-3 tracking-wider shadow-md shadow-[var(--site-glow)] backdrop-blur-md transition-all duration-300 xs:px-6 md:px-10 ${
-        isScrolled ? "bg-header pb-1 pt-2" : "bg-header/95 pb-2 pt-3"
+        isScrolled ? "bg-surface pb-1 pt-2" : "bg-surface/95 pb-2 pt-3"
       }`}
       aria-label="Primary navigation"
     >

@@ -1,7 +1,7 @@
 function Sponsors() {
   return (
     <section
-      className="relative flex min-h-[35vh] w-full scroll-mt-10 flex-col items-center justify-center overflow-hidden border-y-[0.3rem] border-[var(--site-border)] bg-[var(--site-ink)]/85 py-10 sm:py-12"
+      className="relative flex min-h-[35vh] w-full scroll-mt-10 flex-col items-center justify-center overflow-hidden border-y-[0.3rem] border-[var(--site-border)] bg-surface/85 py-10 sm:py-12"
       id="sponsors"
       aria-labelledby="sponsors-heading"
     >

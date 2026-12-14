@@ -9,14 +9,13 @@
 
 @theme {
   --color-primary: #111;
-  --color-header: #1f1f1f;
+  --color-surface: #1f1f1f;
   --font-monaspace: "Monaspace Neon", monospace;
   --breakpoint-xs: 30rem;
 }
 
 :root {
   --site-background: #08151d;
-  --site-background-secondary: #0d2430;
   --site-ink: #102b37;
   --site-link: #76d4cc;
   --site-primary: #0c6177;

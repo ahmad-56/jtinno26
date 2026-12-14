@@ -17,7 +17,7 @@ export default function About({ id }) {
     <section
       id={id}
       ref={contentRef}
-      className="relative overflow-hidden bg-[var(--site-ink)]/60 pb-8 sm:pb-10 md:pb-12 lg:pb-14 w-full text-center text-slate-300"
+      className="relative overflow-hidden bg-surface/60 pb-8 sm:pb-10 md:pb-12 lg:pb-14 w-full text-center text-slate-300"
     >
       <div className="relative w-full lg:-mt-5 xl:-mt-16 z-5">
         <svg
@@ -28,7 +28,7 @@ export default function About({ id }) {
           <WaveGlow id="glow2" />
           <path
             preserveAspectRatio="none"
-            fill="var(--site-ink)"
+            fill="var(--color-surface)"
             d="M0,160L80,165.3C160,171,320,181,480,176C640,171,800,149,960,138.7C1120,128,1280,128,1360,128L1440,128L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"
           />
           <path
@@ -47,7 +47,7 @@ export default function About({ id }) {
         >
           <WaveGlow id="glow" />
           <path
-            fill="var(--site-ink)"
+            fill="var(--color-surface)"
             d="M0,240L80,250C160,260,320,280,480,270C640,260,800,220,960,200C1120,180,1280,180,1360,180L1440,180L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"
           />
           <path

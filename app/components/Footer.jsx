@@ -27,7 +27,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-[var(--site-ink)] py-4 sm:py-6 px-2 border-t border-[var(--site-border)] relative overflow-hidden">
+    <footer className="w-full bg-surface py-4 sm:py-6 px-2 border-t border-[var(--site-border)] relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[var(--site-accent)]/50 to-transparent" />
 
       <ul className="relative text-slate-300 text-[13px] flex flex-col md:flex-row justify-center items-center text-center space-y-1 sm:space-y-0">

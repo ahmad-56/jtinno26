@@ -35,7 +35,7 @@ export const meta = () => {
     },
 
     { name: "theme-color", content: "#1f1f1f" },
-    { name: "msapplication-TileColor", content: "#102b37" },
+    { name: "msapplication-TileColor", content: "#1f1f1f" },
     { name: "language", content: "English" },
     { name: "revisit-after", content: "7 days" },
     { name: "distribution", content: "global" },

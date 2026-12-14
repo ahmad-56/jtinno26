@@ -64,7 +64,7 @@ export default function Contact() {
           {contacts.map((contact) => (
             <article
               key={contact.email}
-              className="contact-card min-w-0 rounded-xl border border-[var(--site-border-hover)] bg-[var(--site-background-secondary)] px-5 py-7 text-center sm:px-8 sm:py-8"
+              className="contact-card min-w-0 rounded-xl border border-[var(--site-border-hover)] bg-surface px-5 py-7 text-center sm:px-8 sm:py-8"
             >
               <h2 className="text-xl font-semibold text-[var(--site-heading)] sm:text-2xl md:text-xl lg:text-2xl">
                 {contact.name}

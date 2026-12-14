@@ -6,7 +6,7 @@ import categoryData from "../categoryData";
 import { ButtonLink } from "./Button";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)");
-const arrowStyle = "grid size-[44px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--site-border)] bg-[var(--site-ink)]/80 text-lg text-[var(--site-heading)] hover:border-[var(--site-link)]";
+const arrowStyle = "grid size-[44px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--site-border)] bg-surface/80 text-lg text-[var(--site-heading)] hover:border-[var(--site-link)]";
 
 export default function CategoryMarquee() {
   const track = useRef(null);
@@ -44,7 +44,7 @@ export default function CategoryMarquee() {
       id="categories"
       aria-labelledby="categories-heading"
       onKeyDown={handleKeyDown}
-      className="scroll-mt-16 border-t-[0.3rem] border-[var(--site-border)] bg-[var(--site-background-secondary)]/70 px-2 py-10 text-center sm:px-6 sm:py-12"
+      className="scroll-mt-16 border-t-[0.3rem] border-[var(--site-border)] bg-surface/70 px-2 py-10 text-center sm:px-6 sm:py-12"
     >
       <h2
         id="categories-heading"
