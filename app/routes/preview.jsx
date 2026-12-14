@@ -173,8 +173,8 @@ export default function RegistrationDocuments() {
           ),
           linear-gradient(
             180deg,
-            rgba(2, 8, 18, 0.92),
-            rgba(4, 18, 28, 0.97)
+            color-mix(in srgb, var(--site-background) 92%, transparent),
+            color-mix(in srgb, var(--site-background-secondary) 97%, transparent)
           ),
           url("${schoolBackground}")
         `,

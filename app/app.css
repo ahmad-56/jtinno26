@@ -14,9 +14,9 @@
 }
 
 :root {
-  --site-background: #020812;
-  --site-background-secondary: #04121c;
-  --site-ink: #020e16;
+  --site-background: #08151d;
+  --site-background-secondary: #0d2430;
+  --site-ink: #102b37;
   --site-link: #76d4cc;
   --site-primary: #0c6177;
   --site-primary-hover: #10778a;
@@ -186,14 +186,14 @@ nav li:not(:last-child) {
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background: #08151d;
+  background: var(--site-background);
 }
 
 .campus-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(2, 8, 18, 0.95);
+  background: color-mix(in srgb, var(--site-background) 95%, transparent);
 }
 
 .campus-bg-home img {

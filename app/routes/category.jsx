@@ -108,8 +108,8 @@ function DownloadIcon() {
           ),
           linear-gradient(
             180deg,
-            rgba(2, 8, 18, 0.90),
-            rgba(4, 18, 28, 0.95)
+            color-mix(in srgb, var(--site-background) 90%, transparent),
+            color-mix(in srgb, var(--site-background-secondary) 95%, transparent)
           ),
           url("${schoolBackground}")
         `,
