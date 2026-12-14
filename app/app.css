@@ -16,7 +16,7 @@
 
 :root {
   --site-background: #08151d;
-  --site-ink: #102b37;
+  --site-ink: #020e16;
   --site-link: #76d4cc;
   --site-primary: #0c6177;
   --site-primary-hover: #10778a;
@@ -51,26 +51,6 @@ html {
     0 0 5px rgba(0, 0, 0, 0.5),
     0 0 4px rgba(0, 0, 0, 0.7),
     0 0 7px rgba(20, 148, 136, 0.72);
-}
-
-.button-link {
-  --button-teal: color-mix(in srgb, var(--site-link) 55%, var(--site-accent));
-  border: 1.5px solid var(--button-teal);
-  background-color: var(--button-teal);
-  color: var(--site-background);
-}
-
-.button-link:is(:hover, :focus-visible) {
-  --button-teal: var(--site-link);
-}
-
-.button-link-outline {
-  background-color: var(--site-background);
-  color: var(--button-teal);
-}
-
-.button-link-outline:is(:hover, :focus-visible) {
-  background-color: var(--site-ink);
 }
 
 nav li a {

@@ -3,16 +3,15 @@ import { Link } from "react-router";
 
 const glowMask = "radial-gradient(120px at var(--x, 0px) var(--y, 0px), white 0%, transparent 70%)";
 
-export function ButtonLink({ to, children, outlined = false }) {
+export function ButtonLink({ to, children }) {
   return (
-    <Link
-      to={to}
-      className={`button-link inline-flex min-h-[46px] min-w-[184px] items-center justify-center rounded-md px-8 text-[14px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--site-link)] sm:text-[15px] ${
-        outlined ? "button-link-outline" : ""
-      }`}
-    >
-      {children}
-    </Link>
+    <span className="group relative inline-flex p-1">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-3 rounded-xl bg-gradient-to-r from-[var(--site-primary)]/20 via-[var(--site-accent)]/20 to-[var(--site-primary)]/20 blur-lg opacity-60 group-hover:opacity-100 transition duration-500 animate-pulse"
+      />
+      <Button to={to} text={children} color="rgba(17, 17, 17, 0.063)" />
+    </span>
   );
 }
 
@@ -21,7 +20,8 @@ function localPosition({ currentTarget, clientX, clientY }) {
   return { x: clientX - left, y: clientY - top };
 }
 
-export default function Button({ text, glowColor = "#149488", onClick, color = "#0c6177" }) {
+export default function Button({ text, to, glowColor = "#149488", onClick, color = "#0c6177" }) {
+  const Control = to ? Link : "button";
   const [hovered, setHovered] = useState(false);
   const [ripples, setRipples] = useState([]);
   const nextId = useRef(0);
@@ -45,12 +45,13 @@ export default function Button({ text, glowColor = "#149488", onClick, color = "
   }
 
   return (
-    <button
+    <Control
+      to={to}
       onMouseEnter={() => setHovered(true)}
       onMouseMove={moveGlow}
       onMouseLeave={hideGlow}
       onClick={handleClick}
-      className="relative px-6 py-2 rounded-md text-white font-medium overflow-hidden transition duration-150 active:scale-95 border border-white/20 backdrop-blur-md cursor-pointer"
+      className="relative px-6 py-2 rounded-md text-white font-medium overflow-hidden transition duration-150 active:scale-95 border border-white/20 backdrop-blur-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--site-link)]"
       style={{ background: color }}
     >
       <span
@@ -78,6 +79,6 @@ export default function Button({ text, glowColor = "#149488", onClick, color = "
       <span className="relative z-20 text-lg uppercase tracking-widest">
         {text}
       </span>
-    </button>
+    </Control>
   );
 }
