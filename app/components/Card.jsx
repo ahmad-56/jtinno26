@@ -13,9 +13,13 @@ function Card({
     <Link
       to={`/categories/${slug}`}
       aria-label={`Open the ${title} category page`}
-      className="group relative block max-w-40 cursor-pointer transition-transform duration-300 ease-out hover:z-20 motion-safe:hover:scale-[1.03] sm:max-w-50 md:max-w-60 xl:max-w-65 2xl:max-w-75"
+      className="group relative block max-w-40 cursor-pointer transition-transform duration-300 ease-out hover:z-20 hover:scale-105 hover:drop-shadow-xl hover:drop-shadow-[var(--site-glow)] sm:max-w-50 md:max-w-60 xl:max-w-65 2xl:max-w-75"
     >
       <article className="relative">
+        <div
+          className={`pointer-events-none absolute -inset-3 rounded-xl bg-gradient-to-r ${gradient} animate-pulse opacity-60 blur-lg transition duration-500 group-hover:opacity-100`}
+        />
+
         {compulsory && (
           <div className="pointer-events-none absolute right-0 top-0 z-20">
             <Tag text="Compulsory" />

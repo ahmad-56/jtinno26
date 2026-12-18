@@ -42,7 +42,6 @@ export default function HeroParticles({ heroRef }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const pending = Array.from(heroRef.current.querySelectorAll("img")).filter((image) => !image.complete);
     const controller = new AbortController();
     const { signal } = controller;

@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router";
 import categoryData from "../categoryData";
 import schoolBackground from "../assets/school.jpg";
-import { ButtonLink } from "../components/Button";
+import Button from "../components/Button";
 
 export function meta({ params }) {
   const category = categoryData.find(
@@ -35,18 +35,65 @@ export default function Category() {
         <p className="mb-8 text-slate-400">
           The category you requested does not exist or may have moved.
         </p>
-        <ButtonLink to="/categories" variant="secondary">View all categories</ButtonLink>
+        <Link
+          to="/categories"
+          className="inline-flex rounded-lg border border-[var(--site-border)] bg-[var(--site-primary)]/10 px-5 py-3 text-[var(--site-heading)] transition hover:bg-[var(--site-primary)]/20"
+        >
+          View all categories
+        </Link>
       </main>
     );
   }
+const handleOpenStudyGuide = () => {
+  window.open(
+    category.pdfLink,
+    "_blank",
+    "noopener,noreferrer"
+  );
+};
+
+  const handleDownloadStudyGuide = () => {
+    const downloadLink = document.createElement("a");
+
+    downloadLink.href = category.pdfLink;
+    downloadLink.download =
+      `${category.title}-Study-Guide.pdf`;
+
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+  };
 
   const { theme } = category;
+
+function DownloadIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4"
+    >
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M5 21h14" />
+    </svg>
+  );
+}
 
   return (
     <main
       className="category-page relative min-h-screen overflow-hidden px-5 pb-24 pt-28 text-slate-100 sm:px-8 lg:px-12"
       style={{
-        "--action-color": theme.primary,
+        "--category-primary": theme.primary,
+        "--category-secondary": theme.secondary,
+        "--category-surface": theme.surface,
+        "--category-glow": theme.glow,
 
         backgroundImage: `
           radial-gradient(
@@ -86,7 +133,7 @@ export default function Category() {
       <div className="relative z-10 mx-auto max-w-7xl">
         <Link
           to="/categories"
-          className="mb-8 inline-flex items-center gap-2 text-sm uppercase tracking-[0.18em] hover:underline underline-offset-4"
+          className="mb-8 inline-flex items-center gap-2 text-sm uppercase tracking-[0.18em] transition hover:opacity-75 transition-transform duration-100 hover:-translate-y-0.25"
           style={{ color: theme.primary }}
         >
           <span aria-hidden="true">←</span>
@@ -98,6 +145,7 @@ export default function Category() {
             className="relative overflow-hidden rounded-2xl border bg-black/30 p-3 backdrop-blur-sm"
             style={{
               borderColor: `${theme.primary}66`,
+              boxShadow: `0 0 44px ${theme.glow}`,
             }}
           >
             <div
@@ -121,6 +169,7 @@ export default function Category() {
                   borderColor: `${theme.primary}66`,
                   backgroundColor: `${theme.primary}18`,
                   color: theme.primary,
+                  boxShadow: `0 0 12px ${theme.glow}`,
                 }}
               >
                 {category.subject}
@@ -133,6 +182,7 @@ export default function Category() {
                     borderColor: `${theme.secondary}66`,
                     backgroundColor: `${theme.secondary}18`,
                     color: theme.secondary,
+                    boxShadow: `0 0 12px ${theme.glow}`,
                   }}
                 >
                   Compulsory
@@ -147,10 +197,11 @@ export default function Category() {
               Innoventions '26
             </p>
             <h1
-              className="mb-6 text-[clamp(1.75rem,7vw,2.25rem)] uppercase leading-tight [overflow-wrap:anywhere] sm:text-5xl lg:text-6xl"
+              className="mb-6 font-monaspace text-4xl font-semibold uppercase leading-tight sm:text-5xl lg:text-6xl"
               id="headerText"
               style={{
                 color: theme.primary,
+                textShadow: `0 0 26px ${theme.glow}`,
               }}
             >
               {category.fullTitle}
@@ -159,22 +210,59 @@ export default function Category() {
               {category.description}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <ButtonLink href={category.pdfLink} target="_blank" rel="noopener noreferrer">
-                Open study guide
-              </ButtonLink>
-              <ButtonLink
-                href={category.pdfLink}
-                variant="secondary"
-                download={`${category.title}-Study-Guide.pdf`}
-                icon={
-                  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" />
-                  </svg>
-                }
-              >
-                Download PDF
-              </ButtonLink>
+            <div className="mt-8 flex flex-wrap gap-5">
+              <div className="group relative inline-flex">
+                <div
+                  className="pointer-events-none absolute -inset-3 rounded-xl opacity-60 blur-lg transition duration-500 group-hover:opacity-100 group-hover:blur-xl"
+                  style={{
+                    background: `linear-gradient(
+                      90deg,
+                      ${theme.primary}33,
+                      ${theme.secondary}33,
+                      ${theme.primary}33
+                    )`,
+                  }}
+                  aria-hidden="true"
+                />
+
+                <div className="relative rounded-lg p-1">
+                  <Button
+                    text="OPEN STUDY GUIDE"
+                    color="rgba(17, 17, 17, 0.65)"
+                    glowColor={theme.primary}
+                    onClick={handleOpenStudyGuide}
+                  />
+                </div>
+              </div>
+
+              <div className="group relative inline-flex">
+                <div
+                  className="pointer-events-none absolute -inset-3 rounded-xl opacity-60 blur-lg transition duration-500 group-hover:opacity-100 group-hover:blur-xl"
+                  style={{
+                    background: `linear-gradient(
+                      90deg,
+                      ${theme.primary}33,
+                      ${theme.secondary}33,
+                      ${theme.primary}33
+                    )`,
+                  }}
+                  aria-hidden="true"
+                />
+
+                <div className="relative rounded-lg p-1">
+                  <Button
+                    text={
+                      <span className="inline-flex items-center gap-2">
+                        <DownloadIcon />
+                        <span>Download PDF</span>
+                      </span>
+                    }
+                    color="rgba(17, 17, 17, 0.65)"
+                    glowColor={theme.primary}
+                    onClick={handleDownloadStudyGuide}
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -188,7 +276,7 @@ export default function Category() {
               </h2>
             </div>
             <p className="max-w-xl text-sm leading-6 text-slate-400">
-              If the preview isn’t available, use the Open Study
+              If the preview isnt available, use the Open Study
               Guide button above to view the PDF directly.
             </p>
           </div>
@@ -197,6 +285,7 @@ export default function Category() {
             className="overflow-hidden rounded-2xl border bg-slate-950/80 p-2 sm:p-3"
             style={{
               borderColor: `${theme.primary}55`,
+              boxShadow: `0 0 36px ${theme.glow}`,
             }}
           >
             <iframe

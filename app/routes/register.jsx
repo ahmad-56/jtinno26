@@ -1,13 +1,21 @@
 import { FilloutStandardEmbed } from "@fillout/react";
 
 export function meta() {
-  return [{ title: "Registration | JT Innoventions ’26" }];
+  return [{ title: "register" }];
 }
 
-export default function Register() {
+function Register() {
   return (
-    <main className="h-dvh w-full bg-surface pt-[var(--nav-height)]" aria-label="Registration">
-      <FilloutStandardEmbed filloutId="9Uh3MNjXVrus" inheritParameters />
-    </main>
+    <div className="min-h-[95vh] w-full bg-surface flex justify-center items-center">
+      <div className="h-[100vh] w-[100vw] pt-15">
+        <FilloutStandardEmbed
+          filloutId="9Uh3MNjXVrus" 
+          data-fillout-inherit-parameters
+          data-fillout-dynamic-resize
+        />
+      </div>
+    </div>
   );
 }
+
+export default Register;
