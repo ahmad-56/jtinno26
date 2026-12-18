@@ -5,6 +5,7 @@ export default {
   async prerender() {
     return [
       "/",
+      "/register",
       "/categories",
       "/categories/dassp",
       "/categories/fraudiye-files",

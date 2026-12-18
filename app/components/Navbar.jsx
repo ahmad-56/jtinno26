@@ -1,83 +1,37 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import categoryData from "../categoryData";
-
-function Chevron({ open = false }) {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      className={`h-3.5 w-3.5 transition-transform duration-300 ${
-        open ? "rotate-180" : ""
-      }`}
-      aria-hidden="true"
-    >
-      <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function MenuLink({ to, active, onClick, children }) {
-  return (
-    <Link
-      to={to}
-      onClick={onClick}
-      className={`nav-link relative block px-2 py-2 md:px-3 ${
-        active ? "nav-link-active text-[var(--site-heading)]" : ""
-      }`}
-    >
-      {children}
-    </Link>
-  );
-}
+import { ButtonLink } from "./Button";
 
 function CategoryLinks({ open, closeMenus }) {
   return (
     <div
-      className={`z-[70] overflow-hidden transition-all duration-300 lg:absolute lg:left-1/2 lg:top-full lg:max-h-none lg:w-[34rem] lg:-translate-x-1/2 lg:rounded-xl lg:border lg:border-[var(--site-border)] lg:bg-surface/95 lg:p-3 lg:shadow-2xl lg:shadow-[var(--site-glow)] lg:backdrop-blur-xl ${
-        open
-          ? "visible max-h-[70vh] translate-y-0 opacity-100 lg:visible lg:opacity-100"
-          : "invisible max-h-0 translate-y-2 opacity-0 lg:invisible lg:max-h-none lg:opacity-0"
-      }`}
+      id="category-menu"
+      hidden={!open}
+      className="bg-surface pb-3 text-left lg:absolute lg:left-1/2 lg:top-full lg:w-[37rem] lg:max-h-[calc(100dvh-var(--nav-height))] lg:-translate-x-1/2 lg:overflow-y-auto lg:p-4 lg:shadow-xl"
     >
-      <div className="grid gap-1 py-2 sm:grid-cols-2 sm:py-0">
+      <div className="grid sm:grid-cols-2">
         <Link
           to="/categories"
           onClick={closeMenus}
-          className="rounded-lg border border-[var(--site-border)] bg-[var(--site-primary)]/10 px-3 py-2.5 text-left text-xs text-[var(--site-heading)] transition-all duration-200 hover:border-[var(--site-border-hover)] hover:bg-[var(--site-primary)]/20 active:translate-y-0.5 active:scale-[0.98] active:bg-[var(--site-accent)]/20 sm:col-span-2"
+          className="px-3 py-3 text-sm text-[var(--site-link)] hover:text-white sm:col-span-2"
         >
           View all categories
         </Link>
-
         {categoryData.map((category) => (
           <Link
             key={category.slug}
             to={`/categories/${category.slug}`}
             onClick={closeMenus}
-            className="!flex min-h-10 w-full flex-row items-center justify-between rounded-lg px-3 py-2.5 text-left text-xs text-slate-200 transition-all duration-200 hover:bg-[var(--site-primary)]/15 hover:text-white active:translate-y-0.5 active:scale-[0.97] active:bg-[var(--site-accent)]/20"
+            className="flex min-h-12 items-center gap-2 px-3 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-white"
           >
-            <span className="flex min-w-0 items-center">
-              <span
-                className="mr-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full transition-transform duration-200"
-                style={{
-                  backgroundColor: category.theme.primary,
-                  boxShadow: `0 0 7px ${category.theme.glow}`,
-                }}
-                aria-hidden="true"
-              />
-
-              <span className="truncate">{category.title}</span>
-            </span>
-
-            {category.compulsory && (
-              <span className="pointer-events-none ml-auto inline-flex shrink-0 items-center rounded-sm bg-[#111] px-2 py-1">
-                <span className="bg-linear-65 from-purple-500 from-5% via-pink-500 to-orange-500 to-90% bg-clip-text text-[10px] font-bold uppercase tracking-wider text-transparent">
-                  Compulsory
-                </span>
-              </span>
-            )}
+            <span
+              className="size-1.5 shrink-0"
+              style={{ backgroundColor: category.theme.primary }}
+              aria-hidden="true"
+            />
+            {category.title}
+            {category.compulsory && <span className="ml-auto text-xs text-[var(--site-link)]">Compulsory</span>}
           </Link>
         ))}
       </div>
@@ -89,37 +43,35 @@ export default function Navbar() {
   const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
-  const homeSection = pathname === "/" ? activeSection : null;
+  const menuButton = useRef(null);
+  const categoriesButton = useRef(null);
 
   function closeMenus() {
     setIsOpen(false);
     setIsCategoriesOpen(false);
   }
 
-  function selectSection(section) {
-    setActiveSection(section);
-    closeMenus();
+  function handleEscape(event) {
+    if (event.key !== "Escape") return;
+    if (isCategoriesOpen) {
+      setIsCategoriesOpen(false);
+      categoriesButton.current.focus();
+    } else if (isOpen) {
+      closeMenus();
+      menuButton.current.focus();
+    }
   }
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     if (pathname !== "/") return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const [visible] = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        const visible = entries.find((entry) => entry.isIntersecting);
         if (visible) setActiveSection(visible.target.id);
       },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.1, 0.25, 0.5] }
+      { rootMargin: "-26% 0px -73% 0px" }
     );
 
     for (const id of ["hero", "about", "categories", "sponsors", "contact"]) {
@@ -129,144 +81,93 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, [pathname]);
 
+  function sectionLink(id, label) {
+    const categories = id === "categories";
+    const active = pathname === "/" ? activeSection === id : categories && pathname.startsWith("/categories");
+    return (
+      <Link
+        to={categories ? "/categories" : `/#${id}`}
+        onClick={closeMenus}
+        aria-current={active ? "location" : undefined}
+        className="nav-link"
+      >
+        {label}
+      </Link>
+    );
+  }
+
   return (
     <nav
-      className={`fixed inset-x-0 top-0 z-50 w-full border-4 border-[var(--site-border)] px-3 tracking-wider shadow-md shadow-[var(--site-glow)] backdrop-blur-md transition-all duration-300 xs:px-6 md:px-10 ${
-        isScrolled ? "bg-surface pb-1 pt-2" : "bg-surface/95 pb-2 pt-3"
-      }`}
+      className="site-nav"
       aria-label="Primary navigation"
+      onKeyDown={handleEscape}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
+      }}
     >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--site-primary)] to-transparent opacity-60" />
-
-      <div className="relative mx-auto flex w-full flex-col px-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center justify-between">
-          <Link
-            to="/"
-            onClick={closeMenus}
-            className="flex items-center space-x-3"
-            aria-label="JT Innoventions home"
-          >
-            <span className="flex items-center space-x-1" aria-hidden="true">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[var(--site-accent)]" />
-              <span className="h-1 w-1 rounded-full bg-[var(--site-primary)]" />
-            </span>
-
-            <span
-              className={`text-white drop-shadow-[0_0_10px_var(--site-glow-strong)] transition-all duration-300 ${
-                isScrolled
-                  ? "text-base md:text-lg lg:text-xl"
-                  : "text-base min-[350px]:text-lg md:text-xl lg:text-2xl"
-              }`}
-              id="headerText"
-            >
-              JT Innoventions
-              <span className="ml-1 font-mono text-xs text-[var(--site-heading)] opacity-90">
-                ’26
-              </span>
-            </span>
-
-            <span className="hidden h-px w-16 bg-gradient-to-r from-[var(--site-primary)] to-transparent lg:block" />
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setIsOpen((open) => !open)}
-            className="relative z-10 cursor-pointer p-2 text-[var(--site-accent)] drop-shadow-[0_0_8px_var(--site-glow)] transition-all hover:drop-shadow-[0_0_12px_var(--site-glow-strong)] lg:hidden"
-            aria-label="Toggle navigation menu"
-            aria-expanded={isOpen}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              className="size-6"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                d={isOpen ? "M6 6l12 12M18 6 6 18" : "M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"}
-              />
-            </svg>
-          </button>
-        </div>
+      <div className="mx-auto flex h-full max-w-[1680px] items-center justify-between px-5 sm:px-10 lg:px-14">
+        <Link to="/" onClick={closeMenus} className="site-brand" aria-label="JT Innoventions home">
+          JT Innoventions <span>’26</span>
+        </Link>
+        <button
+          ref={menuButton}
+          type="button"
+          onClick={() => isOpen ? closeMenus() : setIsOpen(true)}
+          className="grid size-12 cursor-pointer place-items-center text-[var(--site-link)] lg:hidden"
+          aria-label="Toggle navigation menu"
+          aria-expanded={isOpen}
+          aria-controls="site-menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-7" aria-hidden="true">
+            <path d={isOpen ? "M6 6l12 12M18 6 6 18" : "M2 6h20M2 12h20M2 18h20"} />
+          </svg>
+        </button>
 
         <ul
-          className={`flex w-full flex-col items-center justify-center overflow-y-auto text-center font-medium uppercase tracking-wide text-white drop-shadow-[0_0_8px_var(--site-glow)] transition-all duration-500 ease-in-out lg:w-auto lg:flex-row lg:overflow-visible lg:opacity-100 ${
-            isScrolled ? "text-base lg:text-[13px]" : "text-base"
-          } ${
-            isOpen
-              ? "mt-4 max-h-[78vh] opacity-100 lg:mt-0 lg:max-h-none"
-              : "mt-0 max-h-0 opacity-0 lg:max-h-none lg:opacity-100"
-          }`}
+          id="site-menu"
+          className={`${isOpen ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-height))] flex-col overflow-y-auto bg-surface px-6 pb-6 lg:static lg:flex lg:h-full lg:max-h-none lg:flex-row lg:items-center lg:gap-6 lg:overflow-visible lg:bg-transparent lg:p-0 xl:gap-10`}
         >
-          <li className="relative w-full lg:w-auto">
-            <MenuLink to="/#hero" active={homeSection === "hero"} onClick={closeMenus}>
-              Home
-            </MenuLink>
-          </li>
-          <li className="relative w-full lg:w-auto">
-            <MenuLink to="/#about" active={homeSection === "about"} onClick={() => selectSection("hero")}>
-              About
-            </MenuLink>
-          </li>
+          <li>{sectionLink("hero", "Home")}</li>
+          <li>{sectionLink("about", "About")}</li>
           <li
-            className="relative w-full lg:w-auto"
-            onMouseEnter={() => setIsCategoriesOpen(true)}
-            onMouseLeave={() => setIsCategoriesOpen(false)}
+            className="relative lg:flex lg:h-full lg:items-center"
+            onMouseEnter={() => {
+              if (window.matchMedia("(min-width: 64rem) and (hover: hover)").matches) setIsCategoriesOpen(true);
+            }}
+            onMouseLeave={() => {
+              if (window.matchMedia("(min-width: 64rem) and (hover: hover)").matches) setIsCategoriesOpen(false);
+            }}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setIsCategoriesOpen(false);
+            }}
           >
-            <div className="flex items-center justify-center">
-              <MenuLink
-                to="/categories"
-                active={homeSection === "categories" || pathname.startsWith("/categories")}
-                onClick={() => selectSection("categories")}
-              >
-                Categories
-              </MenuLink>
+            <div className="flex items-center justify-between">
+              {sectionLink("categories", "Categories")}
               <button
                 type="button"
-                className="mr-2 rounded p-2 text-[var(--site-accent)] lg:hidden"
+                ref={categoriesButton}
+                className="grid size-12 cursor-pointer place-items-center text-[var(--site-link)] lg:w-7"
                 onClick={() => setIsCategoriesOpen((open) => !open)}
                 aria-label="Toggle category links"
                 aria-expanded={isCategoriesOpen}
+                aria-controls="category-menu"
               >
-                <Chevron open={isCategoriesOpen} />
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" className={`size-4 ${isCategoriesOpen ? "rotate-180" : ""}`} aria-hidden="true">
+                  <path d="m4 7 6 6 6-6" />
+                </svg>
               </button>
-
-              <span
-                className={`pointer-events-none -ml-2 mr-1 hidden origin-center text-[var(--site-accent)] transition-all duration-300 ease-out lg:inline-flex ${
-                  isCategoriesOpen
-                    ? "translate-y-0.5 rotate-180 drop-shadow-[0_0_6px_var(--site-glow-strong)]"
-                    : ""
-                }`}
-              >
-                <Chevron />
-              </span>
             </div>
-
             <CategoryLinks open={isCategoriesOpen} closeMenus={closeMenus} />
           </li>
-          <li className="group relative w-full lg:w-auto">
-            <MenuLink to="/preview" active={pathname === "/preview"} onClick={closeMenus}>
-              <span className="absolute inset-0 bg-[var(--site-primary)]/20 backdrop-blur-sm transition-all duration-300 group-hover:bg-[var(--site-accent)]/25" />
-
-              <span className="relative">Register</span>
-            </MenuLink>
-          </li>
-          <li className="relative w-full lg:w-auto">
-            <MenuLink to="/#sponsors" active={homeSection === "sponsors"} onClick={() => selectSection("sponsors")}>
-              Sponsors
-            </MenuLink>
-          </li>
-          <li className="relative w-full lg:w-auto">
-            <MenuLink to="/#contact" active={homeSection === "contact"} onClick={() => selectSection("contact")}>
-              Contact
-            </MenuLink>
+          <li>{sectionLink("sponsors", "Sponsors")}</li>
+          <li>{sectionLink("contact", "Contact")}</li>
+          <li className="mt-4 lg:mt-0">
+            <ButtonLink to="/register" aria-current={pathname.startsWith("/register") ? "page" : undefined} onClick={closeMenus}>
+              Register
+            </ButtonLink>
           </li>
         </ul>
       </div>
-
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[var(--site-primary)]/70 to-transparent" />
     </nav>
   );
 }
